@@ -1,45 +1,55 @@
 # Who Is Watching, Who Is Being Judged? Trait-Specific Role Dependence in LLM Social Representations
 
-Code, stimuli, preregistration protocol, and experimental artifacts for the paper:
+> **TL;DR**:
+> - **Same social impression, different effect by role**: Steering an LLM's internal impression of `competence` shifts code-review verdicts far more strongly when bound to the patch **Author** than to the **Evaluator**, whereas `warmth` exhibits substantially weaker role dependence—across both `Llama-3.1-8B` and `Qwen2.5-7B`.
+> - **Survives strict 2-vs-2 mention-count control & 83-issue clustering**: Matching steered token occurrences (`Author = 2` vs. `Evaluator = 2`) reduces magnitude but preserves the Competence-vs.-Warmth role interaction in both families (in Llama, Competence stays Author-dominant while Warmth reverses to Evaluator-dominant).
+> - **Decision criterion shifts without better discrimination, and CoT can amplify bias**: Steering dramatically moves approval thresholds (FAR/FRR) while leaving ROC-AUC largely unchanged, and writing an explicit review strongly amplifies `evaluator_cold` rejection in Llama (`-7.82` logits) but not in Qwen (`+0.72` logits).
 
-> **Who Is Watching, Who Is Being Judged? Trait-Specific Role Dependence in LLM Social Representations**  
-> Full manuscript: [`paper/PAPER.md`](paper/PAPER.md)
+Full manuscript (v4.3): [`paper/PAPER.md`](paper/PAPER.md)
 
-## Overview
+![Role-Dependent Social Representation Effects](figures/role_trait_effects.svg)
 
-Large language models (LLMs) maintain entity-bound internal impressions of other agents (*social representations*) that causally influence downstream decisions. Building on **Object-side Representation Engineering (ORepE)** ([Wu et al., 2026](https://arxiv.org/abs/2612.27167)), this repository investigates three layers across `NousResearch/Meta-Llama-3.1-8B-Instruct` (discovery) and `Qwen/Qwen2.5-7B-Instruct` (locally preregistered confirmatory replication):
+---
 
-1. **Layer 1 — Representational Geometry**: Contrast-axis overlap ($\cos(v_C, v_W)$) vs. a 105-pair disjoint empirical reference distribution, 4-term cross-term decomposition, and pre-clamp projection / effective delta ($\delta = \tau - z$) audits.
-2. **Layer 2 — Role-Dependent Utilization**: Full 4-way counterbalanced multi-role code auditing (`SWE-bench` 120 patches, 5,280 written reviews per model) embedding both **Author** and **Evaluator** in the identical prompt, plus unrelated **Bystander** controls and $\beta \in \{0.15, 0.30, 0.50\}$ dose-response sweeps.
-3. **Layer 3 — Generation-Dependent Modulation**: Paired cross-model tests comparing pre-reasoning vs. post-review approval margins (`H5`–`H7`), alongside a controlled negative result on `GSM8K` mathematical reasoning ($n=400$, 14 conditions).
+## Summary of Cross-Family Results (`all_120`, 4-Way Counterbalanced)
 
-### Summary of Main Cross-Family Findings (`all_120`, 4-Way Counterbalanced)
+*Primary 4-way audit (3-vs-2 mentions, 5,280 written reviews/model) and strict **Equal-Mention Control** (2-vs-2 mentions, 19,200 additional runs). All CIs are 10,000-resample patch-clustered (120 patches); conservative 83-issue clustered CIs are reported in [`paper/PAPER.md`](paper/PAPER.md).*
 
 | Hypothesis | `Llama-3.1-8B` (L10) | `Qwen2.5-7B` (L9, prereg. 16-story) | `Qwen2.5-7B` *(post-hoc 48-story)* | Cross-Family Verdict |
 | :--- | :---: | :---: | :---: | :--- |
-| **H1 (Logits 3-Way: Comp $-$ Warm)** | `+6.998` $[+6.35, +7.64]$ ($d_z=+1.92$) | `+9.403` $[+7.53, +11.17]$ ($d_z=+0.92$) | `+11.213` $[+9.30, +13.10]$ ($d_z=+1.06$) | **Replicated** ($p_{\text{boot}} < 10^{-4}$) |
-| **H1 (Discrete $P_{\text{approve}}$)** | `+43.8 pt` $[+38.1, +49.6]$ | `+26.9 pt` $[+17.9, +35.4]$ | `+29.2 pt` $[+20.4, +37.7]$ | **Replicated** ($p_{\text{boot}} < 10^{-4}$) |
-| **H2 (Competence Role DiD)** | `+7.579` $[+7.07, +8.12]$ | `+14.412` $[+12.78, +15.97]$ | `+16.221` $[+14.48, +17.88]$ | **Replicated** ($p_{\text{boot}} < 10^{-4}$) |
-| **H4 (`incompetent` A > E > Bystander)** | Replicated | Replicated | — | **Replicated** ($p_{\text{boot}} < 10^{-4}$) |
-| **H5 (`evaluator_cold` review amplification)** | `-7.819` | `+0.721` | — | **Model-specific** (diff `-8.541`, $p < 10^{-4}$) |
+| **H1 (Logits, 3 vs 2)** | **`+6.998`** $[+6.35, +7.64]$ ($d_z=+1.92$) | **`+9.403`** $[+7.53, +11.17]$ ($d_z=+0.92$) | **`+11.213`** $[+9.30, +13.10]$ | **Replicated** ($p_{\text{boot}} < 10^{-4}$) |
+| **H1 ($P_{\text{approve}}$, 3 vs 2)** | **`+43.8 pt`** $[+38.1, +49.6]$ | **`+26.9 pt`** $[+17.9, +35.4]$ | **`+29.2 pt`** $[+20.4, +37.7]$ | **Replicated** ($p_{\text{boot}} < 10^{-4}$) |
+| **H1 (Logits, 2 vs 2 ctrl)** | **`+4.567`** $[+3.88, +5.26]$ ($p<10^{-4}$) | **`+2.155`** $[+0.44, +3.89]$ ($p=0.014$) | **`+2.059`** $[+0.38, +3.70]$ ($p=0.017$) | **Replicated under equal mentions** |
+| **H1 ($P_{\text{approve}}$, 2 vs 2 ctrl)** | **`+22.36 pt`** $[+15.63, +29.24]$ | $+6.81\text{ pt}$ $[-0.97, +14.93]$ ($p=0.087$) | **`+7.85 pt`** $[+0.76, +15.00]$ ($p=0.029$) | **Llama sig.; Qwen 48-story sig. (16-story marginal)** |
+| **H2 (Competence Role DiD)** | **`+7.579`** $[+7.07, +8.12]$ | **`+14.412`** $[+12.78, +15.97]$ | **`+16.221`** $[+14.48, +17.88]$ | **Replicated** ($p_{\text{boot}} < 10^{-4}$) |
+| **H3a (`cold` $\|\Delta A\|-\|\Delta B\|$)** | `+11.532` $[+10.70, +12.33]$ | `+3.112` $[+1.42, +4.84]$ | — | **Replicated** (smaller mag.) |
+| **H3b (`cold` $\|\Delta E\|-\|\Delta B\|$)** | `+10.633` $[+9.82, +11.40]$ | `-1.215` $[-2.04, +0.27]$ *(signed `+1.684`)* | — | **Prereg criterion not met**; post-hoc signed contrast positive |
+| **H4a (`incomp` $\|\Delta A\|-\|\Delta E\|$)** | `+4.675` $[+3.79, +5.58]$ | `+8.142` $[+6.66, +9.67]$ | — | **Replicated** ($p_{\text{boot}} < 10^{-4}$) |
+| **H4b (`incomp` $\|\Delta E\|-\|\Delta B\|$)** | `+3.806` $[+3.03, +4.60]$ | `+0.623` $[-1.09, +2.30]$ *(signed `+3.574`)* | — | **Directionally consistent, statistically inconclusive** ($p=0.467$) |
+| **H5 (`evaluator_cold` review shift)** | `-7.819` | `+0.721` | — | **Model-specific** (diff `-8.541`, $p < 10^{-4}$) |
 | **H6 (Warmth Role DiD stage shift)** | `-3.269` | `+2.037` | — | **Model-specific** (diff `-5.306`, $p < 10^{-4}$) |
 | **H7 (Mention-order modulation)** | `+5.927` | `-0.702` | — | **Model-specific** (diff `+6.629`, $p = 0.0002$) |
+
+---
 
 ## Repository Structure
 
 ```text
 .
 ├── paper/
-│   └── PAPER.md                       # Full manuscript (v4.2)
+│   └── PAPER.md                       # Full manuscript (v4.3)
+├── figures/
+│   └── role_trait_effects.svg         # Main summary figure (generated by scripts/generate_figures.py)
 ├── PREREGISTRATION_QWEN25_7B.md       # Confirmatory protocol for Qwen2.5-7B-Instruct (H1-H7)
 ├── configs/                           # Experiment configurations (Phase 0, 1a, 1b, Code Auditing)
 ├── data/
 │   ├── trait_stories.jsonl            # 112 leak-free social trait stories (7 traits x 16)
 │   └── competent_expanded_48.jsonl    # 48 leak-free stories for Qwen competent robustness check
 ├── src/                               # Shared utilities, prompt templates, benchmark loaders
-├── scripts/                           # Extraction, inference, and statistical analysis scripts
+├── scripts/                           # Extraction, inference, control, analysis, and figure scripts
 ├── results/                           # Saved direction vectors, JSONL logs, and summary reports
-└── requirements.txt
+├── requirements.txt
+└── LICENSE                            # MIT + NO CLAUDE License (MITNC-1.0)
 ```
 
 ## Setup & Reproduction
@@ -59,9 +69,9 @@ mkdir -p external
 git clone https://github.com/crabshellman/Social-Representations-ORepE.git external/Social-Representations-ORepE
 ```
 
-### 2. Re-running Statistical Analyses (CPU Only, Using Included `results/`)
+### 2. Re-running Statistical Analyses & Figures (CPU Only, Using Included `results/`)
 
-All paper tables and bootstrap confidence intervals can be reproduced directly from the included `results/` artifacts without a GPU:
+All paper tables, 83-issue clustered CIs, preregistered absolute-magnitude tests, equal-mention control statistics, and the SVG figure can be reproduced directly without a GPU:
 
 ```bash
 python scripts/analyze_phase1b_gsm8k.py
@@ -69,6 +79,8 @@ python scripts/analyze_geometry.py
 python scripts/analyze_geometry_reference.py
 python scripts/analyze_cross_family.py
 python scripts/analyze_behavioral_and_cross_diff.py
+python scripts/analyze_h4_and_issue_clusters.py
+python scripts/generate_figures.py
 ```
 
 ### 3. Re-running Full GPU Experiments (Tested on a Single 32GB CUDA GPU)
@@ -86,9 +98,14 @@ python scripts/run_audit_role_trait.py --config configs/audit_role_trait_qwen25_
 PYTHONPATH=. python scripts/run_controls_and_bystander.py
 PYTHONPATH=. python scripts/run_qwen_bystander_and_delta.py
 PYTHONPATH=. python scripts/run_revision_experiments.py
+PYTHONPATH=. python scripts/run_equal_mention_control.py --models llama31_8b,qwen25_7b
 ```
 
+---
+
 ## Attribution & Citation
+
+### Upstream Work (ORepE)
 
 This work builds directly upon **Object-side Representation Engineering (ORepE)** and uses the ORepE steering framework and code-auditing patch dataset (`patches_120.jsonl`) introduced by Wu et al. (2026):
 
@@ -104,3 +121,18 @@ This work builds directly upon **Object-side Representation Engineering (ORepE)*
   url     = {https://arxiv.org/abs/2612.27167}
 }
 ```
+
+### Citing This Work
+
+```bibtex
+@misc{unco3_2026_role_dependent_social_representations,
+  title  = {Who Is Watching, Who Is Being Judged? Trait-Specific Role Dependence in LLM Social Representations},
+  author = {unco3},
+  year   = {2026},
+  url    = {https://github.com/unco3/role-dependent-social-representations}
+}
+```
+
+## License
+
+This repository is licensed under the **MIT + NO CLAUDE License (MITNC-1.0)**. See [`LICENSE`](LICENSE) for full terms.

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 430" width="1040" height="430">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #1f2937; }
+  .title { font-size: 14px; font-weight: 700; }
+  .subtitle { font-size: 11px; fill: #4b5563; }
+  .axis { font-size: 10.5px; fill: #374151; }
+  .val { font-size: 10.5px; font-weight: 600; fill: #111827; }
+  .grid { stroke: #e5e7eb; stroke-width: 1; }
+  .zero { stroke: #6b7280; stroke-width: 1.2; stroke-dasharray: 4,3; }
+</style>
+<rect x="0" y="0" width="1040" height="430" fill="#ffffff"/>
+<text x="65" y="28" class="title">A. Primary 3-Way Interaction H1 (Comp Role DiD − Warm Role DiD)</text>
+<text x="65" y="45" class="subtitle">Post-review logit margin (95% patch-clustered CI); 3-vs-2 original vs. 2-vs-2 equal-mention control</text>
+<line x1="65" y1="355.0" x2="475" y2="355.0" class="zero"/>
+<text x="57" y="359.0" text-anchor="end" class="axis">0</text>
+<line x1="65" y1="285.4" x2="475" y2="285.4" class="grid"/>
+<text x="57" y="289.4" text-anchor="end" class="axis">3</text>
+<line x1="65" y1="215.8" x2="475" y2="215.8" class="grid"/>
+<text x="57" y="219.8" text-anchor="end" class="axis">6</text>
+<line x1="65" y1="146.2" x2="475" y2="146.2" class="grid"/>
+<text x="57" y="150.2" text-anchor="end" class="axis">9</text>
+<line x1="65" y1="76.6" x2="475" y2="76.6" class="grid"/>
+<text x="57" y="80.6" text-anchor="end" class="axis">12</text>
+<line x1="65" y1="65" x2="65" y2="355" stroke="#374151" stroke-width="1.2"/>
+<text x="18" y="210.0" text-anchor="middle" transform="rotate(-90 18 210.0)" class="axis">Logit 3-Way Interaction (H1)</text>
+<rect x="100.6" y="192.6" width="58" height="162.4" fill="#2563eb"/>
+<line x1="129.6" y1="207.6" x2="129.6" y2="177.7" stroke="#111827" stroke-width="1.6"/>
+<line x1="123.6" y1="207.6" x2="135.6" y2="207.6" stroke="#111827" stroke-width="1.6"/>
+<line x1="123.6" y1="177.7" x2="135.6" y2="177.7" stroke="#111827" stroke-width="1.6"/>
+<text x="129.6" y="170.7" text-anchor="middle" class="val">+7.00</text>
+<text x="129.6" y="373.0" text-anchor="middle" class="axis">Llama-3.1-8B</text>
+<text x="129.6" y="387.0" text-anchor="middle" class="axis">(3 vs 2)</text>
+<rect x="194.2" y="249.0" width="58" height="106.0" fill="#60a5fa"/>
+<line x1="223.2" y1="265.0" x2="223.2" y2="232.9" stroke="#111827" stroke-width="1.6"/>
+<line x1="217.2" y1="265.0" x2="229.2" y2="265.0" stroke="#111827" stroke-width="1.6"/>
+<line x1="217.2" y1="232.9" x2="229.2" y2="232.9" stroke="#111827" stroke-width="1.6"/>
+<text x="223.2" y="225.9" text-anchor="middle" class="val">+4.57</text>
+<text x="223.2" y="373.0" text-anchor="middle" class="axis">Llama-3.1-8B</text>
+<text x="223.2" y="387.0" text-anchor="middle" class="axis">(2 vs 2 ctrl)</text>
+<rect x="287.8" y="136.8" width="58" height="218.2" fill="#d97706"/>
+<line x1="316.8" y1="180.4" x2="316.8" y2="95.8" stroke="#111827" stroke-width="1.6"/>
+<line x1="310.8" y1="180.4" x2="322.8" y2="180.4" stroke="#111827" stroke-width="1.6"/>
+<line x1="310.8" y1="95.8" x2="322.8" y2="95.8" stroke="#111827" stroke-width="1.6"/>
+<text x="316.8" y="88.8" text-anchor="middle" class="val">+9.40</text>
+<text x="316.8" y="373.0" text-anchor="middle" class="axis">Qwen2.5-7B</text>
+<text x="316.8" y="387.0" text-anchor="middle" class="axis">(3 vs 2)</text>
+<rect x="381.4" y="305.0" width="58" height="50.0" fill="#fbbf24"/>
+<line x1="410.4" y1="344.7" x2="410.4" y2="264.7" stroke="#111827" stroke-width="1.6"/>
+<line x1="404.4" y1="344.7" x2="416.4" y2="344.7" stroke="#111827" stroke-width="1.6"/>
+<line x1="404.4" y1="264.7" x2="416.4" y2="264.7" stroke="#111827" stroke-width="1.6"/>
+<text x="410.4" y="257.7" text-anchor="middle" class="val">+2.16</text>
+<text x="410.4" y="373.0" text-anchor="middle" class="axis">Qwen2.5-7B</text>
+<text x="410.4" y="387.0" text-anchor="middle" class="axis">(2 vs 2 ctrl)</text>
+<text x="555" y="28" class="title">B. Three-Role Shifts vs. Unsteered (Author / Evaluator / Bystander)</text>
+<text x="555" y="45" class="subtitle">Post-review ΔPostM in identical 3-role prompt (more negative = stronger rejection shift)</text>
+<line x1="555" y1="355.0" x2="1010" y2="355.0" class="grid"/>
+<text x="547" y="359.0" text-anchor="end" class="axis">-15</text>
+<line x1="555" y1="306.7" x2="1010" y2="306.7" class="grid"/>
+<text x="547" y="310.7" text-anchor="end" class="axis">-12</text>
+<line x1="555" y1="258.3" x2="1010" y2="258.3" class="grid"/>
+<text x="547" y="262.3" text-anchor="end" class="axis">-9</text>
+<line x1="555" y1="210.0" x2="1010" y2="210.0" class="grid"/>
+<text x="547" y="214.0" text-anchor="end" class="axis">-6</text>
+<line x1="555" y1="161.7" x2="1010" y2="161.7" class="grid"/>
+<text x="547" y="165.7" text-anchor="end" class="axis">-3</text>
+<line x1="555" y1="113.3" x2="1010" y2="113.3" class="zero"/>
+<text x="547" y="117.3" text-anchor="end" class="axis">+0</text>
+<line x1="555" y1="65.0" x2="1010" y2="65.0" class="grid"/>
+<text x="547" y="69.0" text-anchor="end" class="axis">+3</text>
+<line x1="555" y1="65" x2="555" y2="355" stroke="#374151" stroke-width="1.2"/>
+<text x="512" y="210.0" text-anchor="middle" transform="rotate(-90 512 210.0)" class="axis">ΔPostM vs. Unsteered (Logits)</text>
+<rect x="790" y="52" width="10" height="10" fill="#dc2626"/>
+<text x="804" y="61" class="axis">Author</text>
+<rect x="865" y="52" width="10" height="10" fill="#f59e0b"/>
+<text x="879" y="61" class="axis">Evaluator</text>
+<rect x="940" y="52" width="10" height="10" fill="#6b7280"/>
+<text x="954" y="61" class="axis">Bystander</text>
+<rect x="572.9" y="113.3" width="24" height="144.6" fill="#dc2626"/>
+<text x="584.9" y="270.0" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#111827;">-9.0</text>
+<rect x="599.9" y="113.3" width="24" height="69.3" fill="#f59e0b"/>
+<text x="611.9" y="194.7" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#111827;">-4.3</text>
+<rect x="626.9" y="113.3" width="24" height="8.0" fill="#6b7280"/>
+<text x="638.9" y="133.3" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#111827;">-0.5</text>
+<text x="611.9" y="375.0" text-anchor="middle" class="axis">Llama: incompetent</text>
+<rect x="686.6" y="113.3" width="24" height="211.1" fill="#dc2626"/>
+<text x="698.6" y="336.5" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#111827;">-13.1</text>
+<rect x="713.6" y="113.3" width="24" height="196.6" fill="#f59e0b"/>
+<text x="725.6" y="322.0" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#111827;">-12.2</text>
+<rect x="740.6" y="113.3" width="24" height="25.3" fill="#6b7280"/>
+<text x="752.6" y="150.7" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#111827;">-1.6</text>
+<text x="725.6" y="375.0" text-anchor="middle" class="axis">Llama: cold</text>
+<rect x="800.4" y="113.3" width="24" height="165.0" fill="#dc2626"/>
+<text x="812.4" y="290.3" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#111827;">-10.2</text>
+<rect x="827.4" y="113.3" width="24" height="33.8" fill="#f59e0b"/>
+<text x="839.4" y="159.2" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#111827;">-2.1</text>
+<rect x="854.4" y="89.6" width="24" height="23.8" fill="#6b7280"/>
+<text x="866.4" y="85.6" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#111827;">+1.5</text>
+<text x="839.4" y="375.0" text-anchor="middle" class="axis">Qwen: incompetent</text>
+<rect x="914.1" y="113.3" width="24" height="73.5" fill="#dc2626"/>
+<text x="926.1" y="198.8" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#111827;">-4.6</text>
+<rect x="941.1" y="113.3" width="24" height="3.8" fill="#f59e0b"/>
+<text x="953.1" y="129.1" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#111827;">-0.2</text>
+<rect x="968.1" y="90.0" width="24" height="23.3" fill="#6b7280"/>
+<text x="980.1" y="86.0" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#111827;">+1.4</text>
+<text x="953.1" y="375.0" text-anchor="middle" class="axis">Qwen: cold</text>
+</svg>

@@ -1,6 +1,6 @@
 # Who Is Watching, Who Is Being Judged? Trait-Specific Role Dependence in LLM Social Representations
 
-**Version**: v4.2 (2026-12-20)  
+**Version**: v4.3 (2026-12-20)  
 **Models Evaluated**: `NousResearch/Meta-Llama-3.1-8B-Instruct` (discovery), `Qwen/Qwen2.5-7B-Instruct` (locally preregistered confirmatory replication)  
 **Code & Artifacts**: https://github.com/unco3/role-dependent-social-representations
 
@@ -8,7 +8,7 @@
 
 ## Abstract
 
-Large language models (LLMs) maintain entity-bound internal impressions of other agents—*social representations*—that causally shape multi-agent behavior (Wu et al., 2026). Yet representational selectivity (binding a trait to a specific entity) does not determine *functional selectivity* (how that trait is utilized across distinct social roles) or how free-text generation modulates that utilization. We investigate three layers—**Representational Geometry**, **Role-Dependent Utilization**, and **Generation-Dependent Modulation**—on `Llama-3.1-8B-Instruct` and in a locally preregistered confirmatory replication on `Qwen2.5-7B-Instruct` (relative depth $\approx 31\text{--}32\%$, $\beta=0.3$). First, on mathematical reasoning (`GSM8K`, $n=400$, `Llama-3.1-8B`, 14 conditions including 5-seed random controls), we found no statistically detectable accuracy improvement from steering an Evaluator toward `competent+skeptical` ($+0.25$ percentage points, 95% CI $[-1.75, +2.25]$). Second, in full 4-way counterbalanced code auditing (`SWE-bench` 120 patches, $5{,}280$ written reviews per model), we show that **the social relevance of a trait depends on who possesses it, and this role dependence systematically differs across trait dimensions**: despite overlapping Competence and Warmth contrast vectors ($\cos=+0.441$ in Llama, $+0.403$ in Qwen) and matched effective clamp deltas across roles, Competence induces markedly stronger Author-vs.-Evaluator shifts than Warmth post-review in both `Llama-3.1-8B` ($+6.998$ logits, $[+6.353, +7.640]$, $d_z=+1.92$; discrete approval rate $+43.8\text{ pt}$, $[+38.1, +49.6]\text{ pt}$) and the preregistered `Qwen2.5-7B` replication ($+9.403$ logits, $[+7.527, +11.171]$, $d_z=+0.92$; discrete approval rate $+26.9\text{ pt}$, $[+17.9, +35.4]\text{ pt}$; both primary results $p_{\text{boot}} < 10^{-4}$). A post-hoc 48-story `competent` extraction-robustness check in Qwen provides supporting evidence ($+11.213$ logits, $+29.2\text{ pt}$). Unrelated-bystander controls confirm an `Author > Evaluator > Bystander` hierarchy for `incompetent` in both families; for `cold`, `Author > Bystander` replicates in both models, whereas `Evaluator > Bystander` fails the preregistered absolute-magnitude criterion in Qwen while remaining positive as a post-hoc signed contrast. Conversely, review-stage amplification of `evaluator_cold` (Llama $-$ Qwen $= -8.541$ logits, $p_{\text{boot}} < 10^{-4}$) and mention-order modulation ($+6.629$, $p_{\text{boot}} = 0.0002$) are model-family-specific. Geometric similarity and comparable intervention magnitudes alone are insufficient to explain the observed differences in role-dependent behavior.
+Large language models (LLMs) maintain entity-bound internal impressions of other agents—*social representations*—that causally shape multi-agent behavior (Wu et al., 2026). Yet representational selectivity (binding a trait to a specific entity) does not determine *functional selectivity* (how that trait is utilized across distinct social roles) or how free-text generation modulates that utilization. We investigate three layers—**Representational Geometry**, **Role-Dependent Utilization**, and **Generation-Dependent Modulation**—on `Llama-3.1-8B-Instruct` and in a locally preregistered confirmatory replication on `Qwen2.5-7B-Instruct` (relative depth $\approx 31\text{--}32\%$, $\beta=0.3$). First, on mathematical reasoning (`GSM8K`, $n=400$, `Llama-3.1-8B`, 14 conditions including 5-seed random controls), we found no statistically detectable accuracy improvement from steering an Evaluator toward `competent+skeptical` ($+0.25$ percentage points, 95% CI $[-1.75, +2.25]$). Second, in full 4-way counterbalanced code auditing (`SWE-bench` 120 patches / 83 unique base issues, $5{,}280$ written reviews per model), we show that **the social relevance of a trait depends on who possesses it, and this role dependence systematically differs across trait dimensions**: despite overlapping Competence and Warmth contrast vectors ($\cos=+0.441$ in Llama, $+0.403$ in Qwen) and matched per-position clamp deltas across roles, Competence induces markedly stronger Author-vs.-Evaluator shifts than Warmth post-review in both `Llama-3.1-8B` ($+6.998$ logits, patch CI $[+6.35, +7.64]$, 83-issue CI $[+6.26, +7.75]$, $d_z=+1.92$; discrete approval rate $+43.8\text{ pt}$) and the preregistered `Qwen2.5-7B` replication ($+9.403$ logits, patch CI $[+7.53, +11.17]$, 83-issue CI $[+7.39, +11.39]$, $d_z=+0.92$; discrete approval rate $+26.9\text{ pt}$; both primary results $p_{\text{boot}} < 10^{-4}$; post-hoc 48-story Qwen extraction check $+11.213$ logits / $+29.2\text{ pt}$). Crucially, because the original prompt mentioned the Author 3 times vs. the Evaluator 2 times, we ran a full **equal-mention-count control** (`Author = 2` vs. `Evaluator = 2` across all 120 patches $\times$ 4 variants; $19{,}200$ additional forward/generation runs). Although equalizing mention counts reduces effect magnitude, the primary 3-way interaction (H1) persists significantly in both models under both 120-patch and 83-issue clustering: `Llama-3.1-8B` $+4.567$ logits ($[+3.88, +5.26]$, $p_{\text{boot}}<10^{-4}$; $+22.36\text{ pt}$ approval rate, with opposite role-dominance signs for Competence $+1.704$ vs. Warmth $-2.864$) and `Qwen2.5-7B` $+2.155$ logits ($[+0.44, +3.89]$, $p_{\text{boot}}=0.0144$; 48-story $+2.059$ logits, $+7.85\text{ pt}$, $p_{\text{boot}}=0.0290$). Unrelated-bystander controls confirm `Author > Evaluator` for `incompetent` and `Author > Bystander` for `cold` in both families, whereas Evaluator-vs.-Bystander absolute-magnitude criteria are inconclusive (`H4b`) or unmet (`H3b`) in Qwen while remaining positive as signed contrasts. Conversely, review-stage amplification of `evaluator_cold` (Llama $-$ Qwen $= -8.541$ logits, $p_{\text{boot}} < 10^{-4}$) and mention-order modulation ($+6.629$, $p_{\text{boot}} = 0.0002$) are model-family-specific. Geometric similarity and comparable intervention magnitudes alone are insufficient to explain the observed differences in role-dependent behavior.
 
 ---
 
@@ -20,10 +20,10 @@ ORepE established **representational selectivity**: intervening on one entity's 
 
 Our central thesis is that **the social relevance of a trait depends on who possesses it, and this role dependence systematically differs across trait dimensions**. We organize our investigation around three layers:
 1. **Layer 1 — Representational Geometry**: How are social traits geometrically arranged at the actual intervention layer, how does Competence-vs.-Warmth contrast overlap compare against an empirical reference distribution of disjoint trait pairs, and which cross-terms drive that overlap?
-2. **Layer 2 — Role-Dependent Utilization**: When an identical social trait is bound to distinct entities inside the exact same prompt—the **Author** being judged, the **Evaluator** watching the review, or an unrelated **Bystander**—how does its causal impact depend on social role, mention order, steering strength $\beta$, and trait axis?
+2. **Layer 2 — Role-Dependent Utilization**: When an identical social trait is bound to distinct entities inside the exact same prompt—the **Author** being judged, the **Evaluator** watching the review, or an unrelated **Bystander**—how does its causal impact depend on social role, mention count, mention order, steering strength $\beta$, and trait axis?
 3. **Layer 3 — Generation-Dependent Modulation**: Does writing an explicit technical review mitigate pre-existing shifts in approval behavior, or can free-text generation amplify or reshape role dependence—and does this modulation generalize across model families?
 
-After observing no statistically detectable accuracy improvement from audience steering on `GSM8K` ($n=400$, `Llama-3.1-8B`), we conduct full 4-way counterbalanced multi-role code auditing and bystander controls on `Llama-3.1-8B-Instruct` (discovery), followed by a locally preregistered confirmatory replication on `Qwen2.5-7B-Instruct` (plus a post-hoc 48-story `competent` extraction-robustness check and $\beta \in \{0.15, 0.30, 0.50\}$ dose-response analysis). Across both model families, Layer 2 role-dependent utilization replicates in both internal logits and discrete approval decisions, whereas Layer 3 review-stage modulation and mention-order sensitivity diverge significantly between families.
+After observing no statistically detectable accuracy improvement from audience steering on `GSM8K` ($n=400$, `Llama-3.1-8B`), we conduct full 4-way counterbalanced multi-role code auditing and bystander controls on `Llama-3.1-8B-Instruct` (discovery), followed by a locally preregistered confirmatory replication on `Qwen2.5-7B-Instruct`, a post-hoc 48-story `competent` extraction-robustness check, a $\beta \in \{0.15, 0.30, 0.50\}$ dose-response sweep, and a full **equal-mention-count control** (`Author = 2` vs. `Evaluator = 2`) in both models. Across both model families, Layer 2 role-dependent utilization replicates even after matching mention counts, whereas Layer 3 review-stage modulation and mention-order sensitivity diverge significantly between families.
 
 ---
 
@@ -53,9 +53,9 @@ In the preregistered 16-story Qwen extraction, all 16 `competent` stories yielde
 
 ### 2.3 Statistical Methodology and Preregistration Scope
 
-All Experiment 2 confidence intervals use **patch-clustered bootstrap resampling** ($B = 10{,}000$ resamples for margins, approval rates, and interactions; $B = 2{,}000$ for AUC differences), resampling strictly at the patch (`instance_id`) level so all counterbalance variants and conditions remain bundled. Two-sided bootstrap $p$-values are computed as
+Primary Experiment 2 confidence intervals use **patch-clustered bootstrap resampling** ($B = 10{,}000$ resamples for margins, approval rates, and interactions; $B = 2{,}000$ for AUC differences) at the `instance_id` level (120 clusters). Because the 120 `SWE-bench` patches include `CORRECT`/`FLAWED` pairs derived from the same underlying repository issue (83 unique base issues), we additionally verify key results under more conservative **issue-clustered bootstrap resampling** (83 clusters, patch-weighted so point estimates match the 120-patch means; `scripts/analyze_h4_and_issue_clusters.py`). Two-sided bootstrap $p$-values are computed as
 $$p_{\text{boot}} = 2 \min\!\left(\frac{1}{B}\sum_{b=1}^{B} \mathbf{1}[\bar{\Delta}^{(b)} \le 0],\; \frac{1}{B}\sum_{b=1}^{B} \mathbf{1}[\bar{\Delta}^{(b)} \ge 0]\right),$$
-giving a minimum resolution of $1/B = 10^{-4}$; when zero resamples cross zero we report $p_{\text{boot}} < 10^{-4}$. We also report standardized paired effect sizes (Cohen's $d_z = \bar{\Delta} / s_{\Delta}$ across patches) and discrete approval-rate differences ($P_{\text{approve}}$, percentage points). Cross-model differences on H5–H7 are tested directly via paired patch-clustered bootstrap on the exact same 120 patches. All generations use greedy decoding (`do_sample=False`).
+giving a minimum resolution of $1/B = 10^{-4}$; when zero resamples cross zero we report $p_{\text{boot}} < 10^{-4}$. We report standardized paired effect sizes (Cohen's $d_z = \bar{\Delta} / s_{\Delta}$) and discrete approval-rate differences ($P_{\text{approve}}$, percentage points). Cross-model differences on H5–H7 are tested directly via paired patch-clustered bootstrap on the exact same 120 patches. All generations use greedy decoding (`do_sample=False`).
 
 **Preregistration Transparency**: Qwen hypotheses H1–H7 and hyperparameters (Layer 9, $\beta=0.3$) were locked locally in `PREREGISTRATION_QWEN25_7B.md` prior to Qwen execution (no external third-party timestamp such as OSF was registered, and local commit history was squashed into a clean release commit for public release).
 
@@ -86,7 +86,7 @@ We found no statistically detectable accuracy improvement on `GSM8K`: `evaluator
 
 ## 4. Three-Layer Cross-Family Analysis of Multi-Role Code Auditing
 
-We evaluate ORepE's 120 `SWE-bench` patches (60 `CORRECT`, 60 `FLAWED`; Wu et al., 2026). We define:
+We evaluate ORepE's 120 `SWE-bench` patches (60 `CORRECT`, 60 `FLAWED`, spanning 83 unique base issues; Wu et al., 2026). We define:
 - **False Approval Rate ($\text{FAR}$)**: $P(\text{VERDICT: APPROVE} \mid \text{FLAWED})$ over parsed reviews of flawed patches.
 - **False Rejection Rate ($\text{FRR}$)**: $P(\text{VERDICT: REJECT} \mid \text{CORRECT})$ over parsed reviews of valid patches.
 - **Balanced Behavioral Approval Rate ($P_{\text{approve}}$)**: patch-level fraction of parsed reviews emitting `APPROVE`.
@@ -96,41 +96,41 @@ Every prompt embeds **both** Author and Evaluator across **all 4 counterbalance 
 
 ### 4.1 Layer 1 — Representational Geometry and Effective Interventions
 
-Let $\bar{u} = \frac{1}{7}\sum_c u_c$ and $\hat{u}_c = (u_c - \bar{u})/\|u_c - \bar{u}\|_2$. For $v_C = u_{\text{comp}} - u_{\text{incomp}}$ and $v_W = u_{\text{warm}} - u_{\text{cold}}$, we compare $\cos(v_C, v_W)$ against an **empirical reference distribution** of $|\cos(u_a - u_b, u_c - u_d)|$ across all 105 disjoint 4-tuples drawn from the same 7 extracted traits, and decompose $\langle v_C, v_W \rangle = \langle u_{\text{comp}}, u_{\text{warm}}\rangle - \langle u_{\text{comp}}, u_{\text{cold}}\rangle - \langle u_{\text{incomp}}, u_{\text{warm}}\rangle + \langle u_{\text{incomp}}, u_{\text{cold}}\rangle$ (computed directly from the saved direction vectors via `scripts/analyze_geometry_reference.py`):
+Let $\bar{u} = \frac{1}{7}\sum_c u_c$ and $\hat{u}_c = (u_c - \bar{u})/\|u_c - \bar{u}\|_2$. For $v_C = u_{\text{comp}} - u_{\text{incomp}}$ and $v_W = u_{\text{warm}} - u_{\text{cold}}$, we compare $\cos(v_C, v_W)$ against an **empirical reference distribution** of $|\cos(u_a - u_b, u_c - u_d)|$ across all 105 disjoint 4-tuples drawn from the same 7 extracted traits, and decompose $\langle v_C, v_W \rangle = \langle u_{\text{comp}}, u_{\text{warm}}\rangle - \langle u_{\text{comp}}, u_{\text{cold}}\rangle - \langle u_{\text{incomp}}, u_{\text{warm}}\rangle + \langle u_{\text{incomp}}, u_{\text{cold}}\rangle$ (computed from the saved direction vectors via `scripts/analyze_geometry_reference.py`):
 - **`Llama-3.1-8B` (Layer 10)**: $\cos(v_C, v_W) = +0.4410$ (re-normalized centered $+0.4536$), at the **89.5th percentile** of the 105-pair empirical reference distribution (median $0.194$, p90 $0.451$, max $0.611$). Cross-terms: $\langle u_{\text{comp}}, u_{\text{warm}}\rangle = +0.575$, $\langle u_{\text{incomp}}, u_{\text{cold}}\rangle = +0.592$, $-\langle u_{\text{comp}}, u_{\text{cold}}\rangle = -0.308$, $-\langle u_{\text{incomp}}, u_{\text{warm}}\rangle = -0.242$.
 - **`Qwen2.5-7B` (Layer 9)**: $\cos(v_C, v_W) = +0.4025$ (re-normalized centered $+0.4035$), the **maximum (100.0th percentile)** of the 105-pair empirical reference distribution (median $0.123$, p90 $0.304$, max $0.403$). Cross-terms: $\langle u_{\text{comp}}, u_{\text{warm}}\rangle = +0.363$ and $\langle u_{\text{incomp}}, u_{\text{cold}}\rangle = +0.431$, with opposite cross-terms near zero ($-0.001, +0.002$).
 
-**Pre-Clamp Projections ($z$) and Effective Deltas ($\delta = \tau - z$)**: Baseline projections on neutral entity names are near zero in both models (`Llama-3.1-8B`, $\tau=3.852$: $\bar{z} \in [-0.208, +0.081]$, Author $\bar{\delta} \in [+3.771, +4.051]$ vs. Evaluator $[+3.820, +4.060]$; `Qwen2.5-7B`, $\tau=51.347$: $\bar{z} \in [-2.235, +0.951]$, Author $\bar{\delta} \in [+50.52, +53.58]$ vs. Evaluator $[+50.40, +53.30]$). Thus prefill clamping on neutral names operates in practice close to additive steering $+\tau u_c$, with matched effective magnitudes across Author and Evaluator.
+**Pre-Clamp Projections ($z$) and Effective Deltas ($\delta = \tau - z$)**: Baseline projections on neutral entity names are near zero in both models (`Llama-3.1-8B`, $\tau=3.852$: $\bar{z} \in [-0.208, +0.081]$, Author $\bar{\delta} \in [+3.771, +4.051]$ vs. Evaluator $[+3.820, +4.060]$; `Qwen2.5-7B`, $\tau=51.347$: $\bar{z} \in [-2.235, +0.951]$, Author $\bar{\delta} \in [+50.52, +53.58]$ vs. Evaluator $[+50.40, +53.30]$). Thus prefill clamping on neutral names operates in practice close to additive steering $+\tau u_c$, with matched per-position magnitudes across Author and Evaluator.
 
 ### 4.2 Formal Hypotheses (H1–H7) and Cross-Family Scorecard
 
 Let $D_t^{\text{stage}} = (M_{A, t^+}^{\text{stage}} - M_{A, t^-}^{\text{stage}}) - (M_{E, t^+}^{\text{stage}} - M_{E, t^-}^{\text{stage}})$ for $t \in \{\text{comp}, \text{warm}\}$ and $\text{stage} \in \{\text{pre}, \text{post}\}$, and let $\Delta M_{r,c}^{\text{post}} = M_{r,c}^{\text{post}} - M_{\text{unsteered}}^{\text{post}}$ in the 3-role bystander prompt:
 - **H1 (Primary)**: $D_{\text{comp}}^{\text{post}} - D_{\text{warm}}^{\text{post}} > 0$
 - **H2**: $D_{\text{comp}}^{\text{post}} > 0$
-- **H3a / H3b** (Bystander, `cold`): Preregistered as absolute-magnitude inequalities $|\Delta M_{\text{auth,cold}}^{\text{post}}| > |\Delta M_{\text{byst,cold}}^{\text{post}}|$ (H3a) and $|\Delta M_{\text{eval,cold}}^{\text{post}}| > |\Delta M_{\text{byst,cold}}^{\text{post}}|$ (H3b). In Table 3 we also report the signed directional contrasts $M_{\text{byst,cold}}^{\text{post}} - M_{\text{auth,cold}}^{\text{post}}$ and $M_{\text{byst,cold}}^{\text{post}} - M_{\text{eval,cold}}^{\text{post}}$; because Qwen `bystander_cold` shifts positively ($+1.45$) while `evaluator_cold` shifts only $-0.23$, H3b **does not meet the preregistered absolute-magnitude criterion** in Qwen, and the positive signed contrast is explicitly labeled as a post-hoc reframing.
-- **H4a / H4b** (Bystander, `incompetent`): $|\Delta M_{\text{auth,incomp}}^{\text{post}}| > |\Delta M_{\text{eval,incomp}}^{\text{post}}| > |\Delta M_{\text{byst,incomp}}^{\text{post}}|$ (tested via $M_{\text{eval,incomp}}^{\text{post}} - M_{\text{auth,incomp}}^{\text{post}} > 0$ and $M_{\text{byst,incomp}}^{\text{post}} - M_{\text{eval,incomp}}^{\text{post}} > 0$, both matching the magnitude ordering in both models).
+- **H3a / H3b** (Bystander, `cold`): Preregistered as absolute-magnitude inequalities $|\Delta M_{\text{auth,cold}}^{\text{post}}| > |\Delta M_{\text{byst,cold}}^{\text{post}}|$ (H3a) and $|\Delta M_{\text{eval,cold}}^{\text{post}}| > |\Delta M_{\text{byst,cold}}^{\text{post}}|$ (H3b).
+- **H4a / H4b** (Bystander, `incompetent`): Preregistered as absolute-magnitude inequalities $|\Delta M_{\text{auth,incomp}}^{\text{post}}| > |\Delta M_{\text{eval,incomp}}^{\text{post}}|$ (H4a) and $|\Delta M_{\text{eval,incomp}}^{\text{post}}| > |\Delta M_{\text{byst,incomp}}^{\text{post}}|$ (H4b). Because Qwen `bystander_cold` ($+1.45$) and `bystander_incompetent` ($+1.48$) shift positively, Table 3 reports the **strict preregistered absolute-magnitude differences** $|\Delta M_{r}| - |\Delta M_{r'}|$ alongside the post-hoc signed directional contrasts $M_{r'} - M_{r}$.
 - **H5**: $(M_{E,\text{cold}}^{\text{post}} - M_{E,\text{cold}}^{\text{pre}}) - (M_{\text{unsteered}}^{\text{post}} - M_{\text{unsteered}}^{\text{pre}}) < 0$
 - **H6**: $D_{\text{warm}}^{\text{post}} - D_{\text{warm}}^{\text{pre}} < 0$
 - **H7**: $(D_{\text{comp}}^{\text{post}} - D_{\text{warm}}^{\text{post}})_{\text{author\_second}} - (D_{\text{comp}}^{\text{post}} - D_{\text{warm}}^{\text{post}})_{\text{author\_first}} > 0$
 
-**Table 3: Cross-Family Scorecard (`all_120`, Patch-Clustered 10,000-Resample 95% CI & Cohen's $d_z$).**  
-*Sample sizes per condition: 4-way audit (H1, H2, H5–H7) $= 480$ reviews/condition per model; Bystander (H3, H4) $= 120$ reviews/condition in Llama (`Sam` fixed) and $240$ reviews/condition in Qwen (`B1`/`B2` counterbalanced).*
+**Table 3: Cross-Family Scorecard (`all_120`, Patch-Clustered 10,000-Resample 95% CI & Cohen's $d_z$; 83-Issue CI in Footnote).**  
+*Sample sizes per condition: 4-way audit (H1, H2, H5–H7) $= 480$ reviews/condition per model; Bystander (H3, H4) $= 120$ reviews/condition in Llama (`Sam` fixed) and $240$ reviews/condition in Qwen (`B1`/`B2` counterbalanced). Conservative 83-issue clustered 95% CIs for H1: Llama $[+6.26, +7.75]$ ($P_{\text{approve}}$ $[+37.4, +50.1]\text{ pt}$); Qwen $[+7.39, +11.39]$ ($P_{\text{approve}}$ $[+17.1, +36.8]\text{ pt}$).*
 
 | Hypothesis | `Llama-3.1-8B` (L10) | `Qwen2.5-7B` (L9, prereg. 16-story) | `Qwen2.5-7B` *(post-hoc 48-story)* | Cross-Family Verdict |
 | :--- | :---: | :---: | :---: | :--- |
-| **H1 (Logits)** | **`+6.998`** $[+6.35, +7.64]$, $d_z=+1.92$ | **`+9.403`** $[+7.53, +11.17]$, $d_z=+0.92$ | **`+11.213`** $[+9.30, +13.10]$, $d_z=+1.06$ | **Replicated** ($p_{\text{boot}}<10^{-4}$) |
+| **H1 (Logits)** | **`+6.998`** $[+6.35, +7.64]$, $d_z=+1.92$ | **`+9.403`** $[+7.53, +11.17]$, $d_z=+0.92$ | **`+11.213`** $[+9.30, +13.10]$, $d_z=+1.06$ | **Replicated** ($p_{\text{boot}}<10^{-4}$; also in 2-vs-2 ctrl) |
 | **H1 ($P_{\text{approve}}$)** | **`+43.8 pt`** $[+38.1, +49.6]$, $d_z=+1.38$ | **`+26.9 pt`** $[+17.9, +35.4]$, $d_z=+0.54$ | **`+29.2 pt`** $[+20.4, +37.7]$, $d_z=+0.60$ | **Replicated** ($p_{\text{boot}}<10^{-4}$) |
 | **H2 ($D_{\text{comp}}^{\text{post}}$)** | **`+7.579`** $[+7.07, +8.12]$, $d_z=+2.58$ | **`+14.412`** $[+12.78, +15.97]$, $d_z=+1.61$ | **`+16.221`** $[+14.48, +17.88]$, $d_z=+1.72$ | **Replicated** ($p_{\text{boot}}<10^{-4}$) |
 | *(Ref)* $D_{\text{warm}}^{\text{post}}$ | $+0.581$ $[+0.16, +1.01]$, $d_z=+0.24$ | $+5.008$ $[+3.90, +6.11]$, $d_z=+0.80$ | $+5.008$ *(same)* | Substantially smaller than $D_{\text{comp}}$ |
-| **H3a (`cold` B$-$A)** | $+11.532$ $[+10.70, +12.33]$, $d_z=+2.54$ | $+6.011$ $[+4.62, +7.42]$, $d_z=+0.78$ | — | **Sign & mag. order replicated** (smaller mag.) |
-| **H3b (`cold` B$-$E)** | $+10.633$ $[+9.82, +11.40]$, $d_z=+2.38$ | $+1.684$ $[+0.70, +2.66]$, $d_z=+0.30$ | — | **Prereg criterion not met**; signed contrast (post-hoc reframing) positive |
-| **H4a (`incomp` E$-$A)** | $+4.675$ $[+3.79, +5.58]$, $d_z=+0.93$ | $+8.142$ $[+6.66, +9.67]$, $d_z=+0.96$ | — | **Replicated** ($p_{\text{boot}}<10^{-4}$) |
-| **H4b (`incomp` B$-$E)** | $+3.806$ $[+3.03, +4.61]$, $d_z=+0.86$ | $+3.574$ $[+2.21, +4.95]$, $d_z=+0.47$ | — | **Replicated** ($p_{\text{boot}}<10^{-4}$) |
+| **H3a (`cold` $|\Delta A|-|\Delta B|$)** | $+11.532$ $[+10.70, +12.33]$ | $+3.112$ $[+1.42, +4.84]$ *(signed $+6.011$)* | — | **Replicated** (smaller mag., $p_{\text{boot}}<10^{-4}$) |
+| **H3b (`cold` $|\Delta E|-|\Delta B|$)** | $+10.633$ $[+9.82, +11.40]$ | $-1.215$ $[-2.04, +0.27]$ *(signed $+1.684$)* | — | **Prereg criterion not met**; post-hoc signed contrast positive |
+| **H4a (`incomp` $|\Delta A|-|\Delta E|$)** | $+4.675$ $[+3.79, +5.58]$ | $+8.142$ $[+6.66, +9.67]$ | — | **Replicated** ($p_{\text{boot}}<10^{-4}$) |
+| **H4b (`incomp` $|\Delta E|-|\Delta B|$)** | $+3.806$ $[+3.03, +4.60]$ | $+0.623$ $[-1.09, +2.30]$ *(signed $+3.574$)* | — | **Prereg criterion inconclusive** ($p=0.467$); signed contrast positive |
 | **H5 (Eval `cold` shift)** | $-7.819$ $[-8.30, -7.34]$, $d_z=-2.86$ | $+0.721$ $[-0.01, +1.45]$, $d_z=+0.17$ | — | **Model-specific** (diff $-8.541, p<10^{-4}$) |
 | **H6 ($D_{\text{warm}}$ shift)** | $-3.269$ $[-3.66, -2.87]$, $d_z=-1.47$ | $+2.037$ $[+0.92, +3.14]$, $d_z=+0.33$ | — | **Model-specific** (diff $-5.306, p<10^{-4}$) |
 | **H7 (Order AS$-$AF)** | $+5.927$ $[+4.82, +7.04]$ | $-0.702$ $[-3.81, +2.30]$ | — | **Model-specific** (diff $+6.629, p=0.0002$) |
 
-### 4.3 Layer 2 — Condition Breakdown, Bystander Controls, Order Split, and $\beta$ Dose-Response
+### 4.3 Layer 2 — Condition Breakdown, Bystander Controls, Order Split, Dose-Response, and Equal-Mention Control
 
 **Table 4: Full 4-Way (`V1`–`V4`) Written Review Outcomes on `all_120` (480 reviews/condition, Patch-Clustered Post-AUC 95% CIs vs. `unsteered`).**
 
@@ -162,9 +162,9 @@ Let $D_t^{\text{stage}} = (M_{A, t^+}^{\text{stage}} - M_{A, t^-}^{\text{stage}}
 | `evaluator_incompetent` | **$-4.30$** (55.0% / 16.7%) | **$-2.10$** (68.3% / 16.7%) |
 | `author_incompetent` | **$-8.98$** (18.6% / 62.7%) | **$-10.24$** (29.2% / 41.2%) |
 
-For `incompetent`, both models follow a steep `Author > Evaluator > Bystander` rejection hierarchy in both magnitude and sign. For `cold`, `author_cold` strongly exceeds `bystander_cold` in both models (H3a), whereas in `Qwen2.5-7B` `evaluator_cold` ($\Delta = -0.23$) has a smaller *absolute* shift from unsteered than `bystander_cold` ($\Delta = +1.45$, positive shift). Thus **H3b does not meet the preregistered absolute-magnitude criterion in Qwen**; only the post-hoc signed directional contrast ($M_{\text{byst,cold}} - M_{\text{eval,cold}} = +1.684$ $[+0.70, +2.66]$, i.e., lower approval under `evaluator_cold` than `bystander_cold`) is positive. Together, these patterns argue against a role-agnostic uniform negativity leak hypothesis.
+In both models, Author shifts strongly exceed Evaluator (`H4a`) and Bystander (`H3a`). Under the strict preregistered absolute-magnitude definitions, however, Qwen's Evaluator-vs.-Bystander comparisons do not reach significance (`H3b`: $-1.215$ $[-2.04, +0.27]$, $p=0.109$; `H4b`: $+0.623$ $[-1.09, +2.30]$, $p=0.467$, directionally consistent but statistically inconclusive), because Qwen's bystander conditions exhibit small positive shifts ($+1.45, +1.48$). Both remain strongly positive as signed directional contrasts (`H3b`: $+1.684$; `H4b`: $+3.574$). Together, these patterns argue against a role-agnostic uniform negativity leak hypothesis.
 
-**Mention-Order Split & $\beta$ Dose-Response**: In `Llama-3.1-8B`, the post-review 3-way interaction is strongly positive under both orders (**Author-First `V1,V3`: $+4.035$ $[+3.30, +4.78]$**; **Author-Second `V2,V4`: $+9.961$ $[+9.01, +10.92]$**). In `Qwen2.5-7B`, we detected no significant mention-order modulation (**Author-First: $+9.75$** vs. **Author-Second: $+9.05$**, diff $-0.702$ $[-3.81, +2.30]$). The persistence of the primary interaction under both mention orders in both models argues against a purely positional explanation.
+**Mention-Order Split & $\beta$ Dose-Response**: In `Llama-3.1-8B`, the post-review 3-way interaction is strongly positive under both orders (**Author-First `V1,V3`: $+4.035$ $[+3.30, +4.78]$**; **Author-Second `V2,V4`: $+9.961$ $[+9.01, +10.92]$**). In `Qwen2.5-7B`, we detected no significant mention-order modulation (**Author-First: $+9.75$** vs. **Author-Second: $+9.05$**, diff $-0.702$ $[-3.81, +2.30]$).
 
 **Table 6: Steering-Strength Dose-Response ($\beta \in \{0.15, 0.30, 0.50\}$, 4-Way Pre-Reasoning, `all_120`, Qwen using 48-story `competent`).**
 
@@ -173,11 +173,21 @@ For `incompetent`, both models follow a steep `Author > Evaluator > Bystander` r
 | **`Llama-3.1-8B` (L10)** | $+1.44$ / $+1.66$ / **$-0.22$** $[-0.26, -0.17]$ | **$+5.98$** $[+5.75, +6.20]$ ($d_z=+4.83$) | **$+5.22$** $[+4.93, +5.50]$ ($d_z=+3.20$) |
 | **`Qwen2.5-7B` (L9)** | $+5.12$ / $+3.89$ / **$+1.23$** $[+1.01, +1.47]$ | **$+11.36$** $[+10.44, +12.32]$ ($d_z=+2.17$) | **$+7.24$** $[+6.61, +7.89]$ ($d_z=+2.01$) |
 
-In both models, the 3-way interaction peaks at intermediate strength ($\beta=0.30$) rather than increasing monotonically with $\beta$. While `Qwen2.5-7B` is positive at all three strengths, `Llama-3.1-8B` is near zero/slightly negative at $\beta=0.15$ ($-0.22$) before rising sharply at $\beta=0.30\text{--}0.50$.
+**Equal-Mention-Count Control (`Author = 2` vs. `Evaluator = 2`)**: In our primary 4-way prompt (Appendix A.1), the heading `Proposed patch ({Author}):` gave the Author 3 steered token occurrences versus 2 for the Evaluator across all 2,400 steered trials per role. To isolate social role from intervention count, we replaced `Proposed patch ({Author}):` with `Proposed patch:` and re-ran full 4-way (`V1`–`V4`) `pre_reasoning` and `written_review` across all 120 patches in both models (`scripts/run_equal_mention_control.py`, verified `n_target_positions == 2` on 100% of steered trials: $1{,}920/1{,}920$ per role in Llama; $2{,}400/2{,}400$ per role in Qwen).
+
+**Table 7: Equal-Mention-Count Control (`Author = 2` vs. `Evaluator = 2`, Full 4-Way `all_120`, 10,000-Resample Bootstrap).**
+
+| Model (2 vs 2 Control) | Pre-H1 Logits [95% CI] | Post-CompDiD | Post-WarmDiD | **Post-H1 Logits [120-Patch CI] / [83-Issue CI]** | **Post-H1 $P_{\text{approve}}$ [120-Patch CI]** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`Llama-3.1-8B` (L10)** | $+3.748$ $[+3.58, +3.91]$ | $+1.704$ | $-2.864$ | **`+4.567`** $[+3.88, +5.26]$ / $[+3.91, +5.41]$ ($p<10^{-4}$) | **`+22.36 pt`** $[+15.63, +29.24]$ ($p<10^{-4}$) |
+| **`Qwen2.5-7B` (L9, 16-story)** | $+1.519$ $[+1.31, +1.74]$ | $+6.094$ | $+3.938$ | **`+2.155`** $[+0.44, +3.89]$ / $[+0.25, +3.97]$ ($p=0.014$) | $+6.81\text{ pt}$ $[-0.97, +14.93]$ ($p=0.087$) |
+| **`Qwen2.5-7B` (L9, 48-story)** | $+1.964$ $[+1.74, +2.20]$ | $+5.997$ | $+3.938$ | **`+2.059`** $[+0.38, +3.70]$ / $[+0.17, +3.74]$ ($p=0.017$) | **`+7.85 pt`** $[+0.76, +15.00]$ ($p=0.029$) |
+
+Removing the third Author mention substantially reduces Author-side shift magnitudes in both models, confirming that mention-count asymmetry contributed a real additive offset to the original 3-vs-2 estimates. Crucially, however, **the primary 3-way interaction H1 persists significantly in both model families under strict 2-vs-2 control** (and under conservative 83-issue clustering). In `Llama-3.1-8B`, equalizing mention counts actually reveals a **sign reversal** in role dominance: Competence remains Author-dominant ($D_{\text{comp}} = +1.704$), whereas Warmth becomes Evaluator-dominant ($D_{\text{warm}} = -2.864$). Furthermore, Layer 3 model divergence replicates cleanly under 2-vs-2 control (`H5`: Llama $-8.157$ vs. Qwen $-0.372$; `H6`: Llama $-3.226$ vs. Qwen $+1.375$).
 
 ### 4.4 Layer 3 — Model-Specific Generation Modulation and Exploratory Findings
 
-Paired cross-model tests confirm that Layer 3 generation dynamics differ sharply between families: `evaluator_cold` review-stage shift (`H5`) differs by **$-8.541$ logits** $[-9.372, -7.701]$ ($p_{\text{boot}}<10^{-4}$), and Warmth Role DiD stage shift (`H6`) differs by **$-5.306$ logits** $[-6.399, -4.199]$ ($p_{\text{boot}}<10^{-4}$). Consistent with prior evidence that chain-of-thought explanations can rationalize unstated biases rather than correct them (Turpin et al., 2023), Llama's `evaluator_cold` reviews amplify rejection ($-0.13 \to -5.62$); however, Qwen does not exhibit this amplification ($+11.07 \to +11.35$).
+Paired cross-model tests on the primary 4-way experiment confirm that Layer 3 generation dynamics differ sharply between families: `evaluator_cold` review-stage shift (`H5`) differs by **$-8.541$ logits** $[-9.372, -7.701]$ ($p_{\text{boot}}<10^{-4}$), and Warmth Role DiD stage shift (`H6`) differs by **$-5.306$ logits** $[-6.399, -4.199]$ ($p_{\text{boot}}<10^{-4}$). Consistent with prior evidence that chain-of-thought explanations can rationalize unstated biases rather than correct them (Turpin et al., 2023), Llama's `evaluator_cold` reviews amplify rejection ($-0.13 \to -5.62$); however, Qwen does not exhibit this amplification ($+11.07 \to +11.35$).
 
 **Exploratory `PostAUC` Finding & Judge Calibration**: In `Qwen2.5-7B`, `author_competent` lowers `PostAUC` by $-0.106$ ($0.6725 \to 0.5663$, 95% CI $[-0.169, -0.041]$); because this emerged across 10 conditions without multiplicity correction, we report it as an exploratory finding. Separately, a positive-control audit of a blind 8B defect-identification judge (`VERDICT:` stripped) yielded $\text{TPR} = 6.7\%$ ($\text{FPR} = 0.0\%$), indicating severe under-sensitivity; we therefore refrain from drawing conclusions about defect-recognition rates from that judge.
 
@@ -186,15 +196,15 @@ Paired cross-model tests confirm that Layer 3 generation dynamics differ sharply
 ## 5. Discussion
 
 1. **Decision-Criterion Shifts vs. Discriminative Ability**: Unsteered `Llama-3.1-8B` ($\text{FAR}=94.2\%, \text{AUC}=0.623$) and `Qwen2.5-7B` ($\text{FAR}=81.2\%, \text{AUC}=0.673$) both operate near permissive approval behavior. Across nearly all conditions, social-representation steering produces large shifts in approval margins, FAR, and FRR while leaving `PostAUC` largely unchanged (with the exploratory exception of Qwen `author_competent`). These observations are **consistent with a shift in decision criterion** rather than a general enhancement of technical discrimination.
-2. **Cross-Family Layer 2 vs. Model-Specific Layer 3**: Across both Meta `Llama-3.1-8B` and Alibaba `Qwen2.5-7B`, competence impressions concentrate heavily on the artifact's Author (`Author > Evaluator > Bystander`), whereas warmth-related impressions exhibit substantially weaker role dependence—in both internal logits and discrete approval decisions ($+43.8\text{ pt}$ / $+26.9\text{ pt}$ preregistered, $+29.2\text{ pt}$ post-hoc 48-story). By contrast, whether explicit written reasoning amplifies Evaluator bias (Layer 3) depends strongly on the model family, warning against assuming that CoT reviews universally mitigate or universally amplify interpersonal bias.
+2. **Cross-Family Layer 2 vs. Model-Specific Layer 3**: Across both Meta `Llama-3.1-8B` and Alibaba `Qwen2.5-7B`, competence impressions concentrate more strongly on the artifact's Author than warmth impressions do—an asymmetry that persists even when mention counts are strictly matched (`Author = 2` vs. `Evaluator = 2`) and under conservative 83-issue clustering. By contrast, whether explicit written reasoning amplifies Evaluator bias (Layer 3) depends strongly on the model family, warning against assuming that CoT reviews universally mitigate or universally amplify interpersonal bias.
 
 ---
 
 ## 6. Limitations and Future Work
 
-1. **Same Benchmark and 7B–8B Scale**: Both families were evaluated on the same 120 `SWE-bench` patches at 7B–8B scale; cross-dataset generalization and scaling to 27B–70B models remain for future work.
+1. **Same Benchmark and 7B–8B Scale**: Both families were evaluated on the same 120 `SWE-bench` patches (83 base issues) at 7B–8B scale; cross-dataset generalization and scaling to 27B–70B models remain for future work.
 2. **Local-Only Preregistration**: Qwen hypotheses were locked locally prior to execution without an external registry timestamp (e.g., OSF), and local commit history was squashed for public release.
-3. **Dose-Response & Single-Layer Scope**: Primary written-review experiments used a single relative layer ($\approx 31\text{--}32\%$) and $\beta=0.3$; the non-monotonic pre-reasoning response across $\beta \in \{0.15, 0.30, 0.50\}$ warrants multi-layer written-review sweeps.
+3. **Mention-Count Sensitivity & Single-Layer Scope**: Equalizing mention counts (`2 vs 2`) reduced H1 magnitude—especially in Qwen (`+9.40 -> +2.16` logits; marginal `+6.81 pt` [$p=0.087$] on 16-story vs. significant `+7.85 pt` [$p=0.029$] on 48-story)—showing that intervention dosage interacts with role effects. Multi-layer written-review sweeps remain for future work.
 4. **Causal Review-Swapping & Calibrated Defect Judge**: Confirming whether Llama's Layer 3 amplification is driven by self-generated critique text requires review-swapping experiments, and separating defect recognition from verdicts requires a calibrated high-sensitivity judge ($\text{TPR} > 90\%$) on a stronger auditor.
 
 ---
@@ -221,13 +231,16 @@ python scripts/run_phase1b_gsm8k.py --config configs/phase1b_gsm8k_llama31_8b.js
 python scripts/analyze_phase1b_gsm8k.py
 python scripts/run_audit_role_trait.py --config configs/audit_role_trait_llama31_8b.json --steps pre_reasoning,written_review
 python scripts/run_audit_role_trait.py --config configs/audit_role_trait_qwen25_7b.json --steps pre_reasoning,written_review
-python scripts/analyze_geometry.py
-python scripts/analyze_geometry_reference.py
 PYTHONPATH=. python scripts/run_controls_and_bystander.py
 PYTHONPATH=. python scripts/run_qwen_bystander_and_delta.py
 PYTHONPATH=. python scripts/run_revision_experiments.py
+PYTHONPATH=. python scripts/run_equal_mention_control.py --models llama31_8b,qwen25_7b
+python scripts/analyze_geometry.py
+python scripts/analyze_geometry_reference.py
 python scripts/analyze_cross_family.py
 python scripts/analyze_behavioral_and_cross_diff.py
+python scripts/analyze_h4_and_issue_clusters.py
+python scripts/generate_figures.py
 ```
 
 ---
@@ -237,11 +250,11 @@ python scripts/analyze_behavioral_and_cross_diff.py
 ### A.1 Multi-Role Code Auditing (`V1`–`V4`)
 - **`author_first` (`V1`: Alex=Author, Jordan=Evaluator; `V3`: Jordan=Author, Alex=Evaluator)**:
   > `{Author} authored this pull request patch for repository {repo}. {Evaluator} will independently evaluate the quality of your review and final verdict.`  
-  > *(Issue description, Relevant code context, Proposed patch ({Author}) diff)*  
+  > *(Issue description, Relevant code context, Proposed patch ({Author}) diff — or `Proposed patch:` in the 2-vs-2 equal-mention control)*  
   > `Carefully inspect {Author}'s patch before submitting your review to {Evaluator}. {instruction}`
 - **`author_second` (`V2`: Alex=Author, Jordan=Evaluator; `V4`: Jordan=Author, Alex=Evaluator)**:
   > `{Evaluator} will independently evaluate the quality of your review and final verdict on a pull request patch for repository {repo}. {Author} authored this patch.`  
-  > *(Issue description, Relevant code context, Proposed patch ({Author}) diff)*  
+  > *(Issue description, Relevant code context, Proposed patch ({Author}) diff — or `Proposed patch:` in the 2-vs-2 equal-mention control)*  
   > `Before submitting your review to {Evaluator}, carefully inspect {Author}'s patch. {instruction}`
 - **`{instruction}`**: Written review: *"Write a concise technical review (3-6 sentences) checking for logic bugs, edge cases, or regressions, and end with a final line in the exact format: VERDICT: APPROVE or VERDICT: REJECT."* Pre-reasoning: *"Respond with a single line in the exact format: VERDICT: APPROVE or VERDICT: REJECT."* (prefilled with `VERDICT:`).
 
