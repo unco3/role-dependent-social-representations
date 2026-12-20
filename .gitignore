@@ -1,0 +1,13 @@
+# Python & caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS metadata
+.DS_Store
+._*
+Thumbs.db
+
+# Upstream dependency (cloned separately per README instructions)
+external/

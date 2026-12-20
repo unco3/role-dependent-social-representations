@@ -1,0 +1,22 @@
+{
+  "experiment_name": "phase1b_gsm8k_llama31_8b",
+  "seed": 42,
+  "model_id": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+  "dtype": "bfloat16",
+  "attn_implementation": "sdpa",
+  "phase0_dir": "results/phase0_llama31_8b",
+  "entity_name": "Jordan",
+  "layer": 10,
+  "beta": 0.3,
+  "n_test": 400,
+  "batch_size": 24,
+  "max_new_tokens": 512,
+  "random_seeds_evaluator": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "random_seed_requester": 101
+}

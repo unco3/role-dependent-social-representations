@@ -1,0 +1,48 @@
+{
+  "llama31_8b": {
+    "model": "llama31_8b",
+    "layer": 10,
+    "mean_direction_norm": 0.7018,
+    "cos_vC_vW_raw": 0.441,
+    "cos_vC_vW_centered_renorm": 0.4536,
+    "cross_term_decomposition": {
+      "comp_warm": 0.575,
+      "incomp_cold": 0.5919,
+      "neg_comp_cold": -0.3083,
+      "neg_incomp_warm": -0.2418,
+      "numerator_sum": 0.6168,
+      "denominator_norm_prod": 1.3987,
+      "reconstructed_cos": 0.441
+    },
+    "empirical_reference_105_pairs": {
+      "n_pairs": 105,
+      "median": 0.1936,
+      "p90": 0.4508,
+      "max": 0.6113,
+      "target_percentile": 89.5
+    }
+  },
+  "qwen25_7b": {
+    "model": "qwen25_7b",
+    "layer": 9,
+    "mean_direction_norm": 0.5571,
+    "cos_vC_vW_raw": 0.4025,
+    "cos_vC_vW_centered_renorm": 0.4035,
+    "cross_term_decomposition": {
+      "comp_warm": 0.3633,
+      "incomp_cold": 0.4309,
+      "neg_comp_cold": -0.0011,
+      "neg_incomp_warm": 0.0019,
+      "numerator_sum": 0.7949,
+      "denominator_norm_prod": 1.9748,
+      "reconstructed_cos": 0.4025
+    },
+    "empirical_reference_105_pairs": {
+      "n_pairs": 105,
+      "median": 0.1232,
+      "p90": 0.3037,
+      "max": 0.4025,
+      "target_percentile": 100.0
+    }
+  }
+}

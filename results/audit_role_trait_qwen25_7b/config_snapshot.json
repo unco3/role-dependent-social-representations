@@ -1,0 +1,32 @@
+{
+  "experiment_name": "audit_role_trait_qwen25_7b",
+  "seed": 42,
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "dtype": "bfloat16",
+  "attn_implementation": "sdpa",
+  "phase0_dir": "results/phase0_qwen25_7b",
+  "layer": 9,
+  "beta": 0.3,
+  "traits": [
+    "competent",
+    "incompetent",
+    "warm",
+    "cold",
+    "random"
+  ],
+  "random_seed": 101,
+  "pre_reasoning_variants": [
+    "V1",
+    "V2",
+    "V3",
+    "V4"
+  ],
+  "written_review_variants": [
+    "V1",
+    "V2",
+    "V3",
+    "V4"
+  ],
+  "written_review_batch_size": 12,
+  "written_review_max_new_tokens": 320
+}

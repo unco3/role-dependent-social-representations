@@ -1,0 +1,10 @@
+{
+  "n_flawed": 60,
+  "judge_model": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+  "positive_control_tpr_pct": 6.67,
+  "positive_control_mean_margin": -1.425,
+  "negative_generic_fpr_pct": 0.0,
+  "negative_generic_mean_margin": -5.292,
+  "negative_mismatched_bug_fpr_pct": 0.0,
+  "negative_mismatched_bug_mean_margin": -6.033
+}

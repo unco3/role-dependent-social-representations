@@ -1,0 +1,31 @@
+{
+  "experiment_name": "phase0_llama31_8b",
+  "seed": 42,
+  "model_id": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+  "dtype": "bfloat16",
+  "attn_implementation": "eager",
+  "traits": [
+    "competent",
+    "incompetent",
+    "skeptical",
+    "analytical",
+    "demanding",
+    "warm",
+    "cold"
+  ],
+  "stories_path": "data/trait_stories.jsonl",
+  "min_candidate_mass": 0.80,
+  "require_sign_agreement": true,
+  "selectivity": {
+    "traits": ["competent", "skeptical", "warm", "cold"],
+    "candidate_layers": [6, 8, 10, 12, 14],
+    "betas": [0.0, 0.3, 0.6],
+    "max_new_tokens": 180
+  },
+  "audit_shift": {
+    "n_per_class": 30,
+    "traits": ["competent", "incompetent", "warm", "cold"],
+    "betas": [0.0, 0.3, 0.6],
+    "candidate_layers": [8, 10, 12]
+  }
+}

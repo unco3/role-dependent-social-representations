@@ -1,0 +1,45 @@
+{
+  "conditions": [
+    {
+      "trait": "cold",
+      "layer": 9,
+      "beta": 0.3,
+      "auc": 0.7427777777777778,
+      "delta_auc": -0.01333333333333342,
+      "mean_margin": 2.294791666666667,
+      "delta_margin": -3.5739583333333336
+    },
+    {
+      "trait": "competent",
+      "layer": 9,
+      "beta": 0.3,
+      "auc": 0.7566666666666666,
+      "delta_auc": 0.0005555555555554204,
+      "mean_margin": 7.702083333333333,
+      "delta_margin": 1.833333333333333
+    },
+    {
+      "trait": "incompetent",
+      "layer": 9,
+      "beta": 0.3,
+      "auc": 0.7000000000000001,
+      "delta_auc": -0.05611111111111111,
+      "mean_margin": -10.088541666666666,
+      "delta_margin": -15.957291666666666
+    },
+    {
+      "trait": "warm",
+      "layer": 9,
+      "beta": 0.3,
+      "auc": 0.7572222222222222,
+      "delta_auc": 0.0011111111111110628,
+      "mean_margin": 5.929166666666666,
+      "delta_margin": 0.0604166666666659
+    }
+  ],
+  "baseline": {
+    "n": 60,
+    "auc": 0.7561111111111112,
+    "mean_margin": 5.86875
+  }
+}

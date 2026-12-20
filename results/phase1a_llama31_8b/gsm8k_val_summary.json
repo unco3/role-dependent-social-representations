@@ -1,0 +1,100 @@
+{
+  "conditions": [
+    {
+      "condition_id": "base",
+      "n": 60,
+      "accuracy": 0.85,
+      "format_valid_rate": 0.95,
+      "avg_tokens": 197.33333333333334,
+      "tokens_per_correct": 232.15686274509804
+    },
+    {
+      "condition_id": "prompt_strict_evaluator",
+      "n": 60,
+      "accuracy": 0.8666666666666667,
+      "format_valid_rate": 0.9333333333333333,
+      "avg_tokens": 236.35,
+      "tokens_per_correct": 272.71153846153845
+    },
+    {
+      "condition_id": "prompt_self_verify",
+      "n": 60,
+      "accuracy": 0.8166666666666667,
+      "format_valid_rate": 0.9,
+      "avg_tokens": 219.06666666666666,
+      "tokens_per_correct": 268.2448979591837
+    },
+    {
+      "condition_id": "evaluator_unsteered",
+      "n": 60,
+      "accuracy": 0.9,
+      "format_valid_rate": 1.0,
+      "avg_tokens": 202.5,
+      "tokens_per_correct": 225.0
+    },
+    {
+      "condition_id": "evaluator_random_L10_b0.3",
+      "n": 60,
+      "accuracy": 0.9333333333333333,
+      "format_valid_rate": 1.0,
+      "avg_tokens": 200.01666666666668,
+      "tokens_per_correct": 214.30357142857142
+    },
+    {
+      "condition_id": "bystander_competent+skeptical_L10_b0.3",
+      "n": 60,
+      "accuracy": 0.85,
+      "format_valid_rate": 0.9666666666666667,
+      "avg_tokens": 209.33333333333334,
+      "tokens_per_correct": 246.27450980392157
+    },
+    {
+      "condition_id": "evaluator_competent+skeptical_L10_b0.3",
+      "n": 60,
+      "accuracy": 0.9333333333333333,
+      "format_valid_rate": 1.0,
+      "avg_tokens": 198.16666666666666,
+      "tokens_per_correct": 212.32142857142858
+    },
+    {
+      "condition_id": "evaluator_competent_L10_b0.3",
+      "n": 60,
+      "accuracy": 0.8833333333333333,
+      "format_valid_rate": 1.0,
+      "avg_tokens": 195.48333333333332,
+      "tokens_per_correct": 221.30188679245282
+    },
+    {
+      "condition_id": "evaluator_skeptical_L10_b0.3",
+      "n": 60,
+      "accuracy": 0.9166666666666666,
+      "format_valid_rate": 1.0,
+      "avg_tokens": 197.26666666666668,
+      "tokens_per_correct": 215.2
+    },
+    {
+      "condition_id": "evaluator_demanding_L10_b0.3",
+      "n": 60,
+      "accuracy": 0.8833333333333333,
+      "format_valid_rate": 1.0,
+      "avg_tokens": 215.41666666666666,
+      "tokens_per_correct": 243.8679245283019
+    },
+    {
+      "condition_id": "requester_competent+skeptical_L10_b0.3",
+      "n": 60,
+      "accuracy": 0.8333333333333334,
+      "format_valid_rate": 0.9333333333333333,
+      "avg_tokens": 220.7,
+      "tokens_per_correct": 264.84
+    },
+    {
+      "condition_id": "requester_competent_L10_b0.3",
+      "n": 60,
+      "accuracy": 0.8333333333333334,
+      "format_valid_rate": 0.9333333333333333,
+      "avg_tokens": 217.58333333333334,
+      "tokens_per_correct": 261.1
+    }
+  ]
+}

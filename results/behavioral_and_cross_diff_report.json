@@ -1,0 +1,186 @@
+{
+  "holdout_60": {
+    "n_patches": 60,
+    "behavioral_approval_rate_pt": {
+      "llama31_8b": {
+        "comp_role_DiD_pt": {
+          "est": 48.472,
+          "ci95": [
+            41.802,
+            55.139
+          ],
+          "cohens_dz": 1.816,
+          "p_boot": 0.0
+        },
+        "warm_role_DiD_pt": {
+          "est": 7.5,
+          "ci95": [
+            3.75,
+            11.25
+          ],
+          "cohens_dz": 0.485,
+          "p_boot": 0.0
+        },
+        "three_way_pt": {
+          "est": 40.972,
+          "ci95": [
+            32.917,
+            48.889
+          ],
+          "cohens_dz": 1.27,
+          "p_boot": 0.0
+        }
+      },
+      "qwen25_7b": {
+        "comp_role_DiD_pt": {
+          "est": 40.0,
+          "ci95": [
+            30.0,
+            50.417
+          ],
+          "cohens_dz": 0.983,
+          "p_boot": 0.0
+        },
+        "warm_role_DiD_pt": {
+          "est": 20.0,
+          "ci95": [
+            11.667,
+            29.583
+          ],
+          "cohens_dz": 0.562,
+          "p_boot": 0.0
+        },
+        "three_way_pt": {
+          "est": 20.0,
+          "ci95": [
+            7.917,
+            31.667
+          ],
+          "cohens_dz": 0.424,
+          "p_boot": 0.0012
+        }
+      }
+    },
+    "cross_model_diff_llama_minus_qwen": {
+      "H5_eval_cold_stage_diff": {
+        "est": -8.039,
+        "ci95": [
+          -9.177,
+          -6.885
+        ],
+        "cohens_dz": -1.765,
+        "p_boot": 0.0
+      },
+      "H6_warm_DiD_stage_diff": {
+        "est": -4.568,
+        "ci95": [
+          -6.244,
+          -2.947
+        ],
+        "cohens_dz": -0.698,
+        "p_boot": 0.0
+      },
+      "H7_order_3way_diff": {
+        "est": 7.048,
+        "ci95": [
+          2.756,
+          11.501
+        ],
+        "cohens_dz": 0.408,
+        "p_boot": 0.0006
+      }
+    }
+  },
+  "all_120": {
+    "n_patches": 120,
+    "behavioral_approval_rate_pt": {
+      "llama31_8b": {
+        "comp_role_DiD_pt": {
+          "est": 47.569,
+          "ci95": [
+            42.708,
+            52.431
+          ],
+          "cohens_dz": 1.74,
+          "p_boot": 0.0
+        },
+        "warm_role_DiD_pt": {
+          "est": 3.75,
+          "ci95": [
+            0.833,
+            6.667
+          ],
+          "cohens_dz": 0.228,
+          "p_boot": 0.0166
+        },
+        "three_way_pt": {
+          "est": 43.819,
+          "ci95": [
+            38.125,
+            49.583
+          ],
+          "cohens_dz": 1.384,
+          "p_boot": 0.0
+        }
+      },
+      "qwen25_7b": {
+        "comp_role_DiD_pt": {
+          "est": 42.083,
+          "ci95": [
+            34.583,
+            49.375
+          ],
+          "cohens_dz": 1.011,
+          "p_boot": 0.0
+        },
+        "warm_role_DiD_pt": {
+          "est": 15.208,
+          "ci95": [
+            9.583,
+            21.042
+          ],
+          "cohens_dz": 0.462,
+          "p_boot": 0.0
+        },
+        "three_way_pt": {
+          "est": 26.875,
+          "ci95": [
+            17.917,
+            35.417
+          ],
+          "cohens_dz": 0.54,
+          "p_boot": 0.0
+        }
+      }
+    },
+    "cross_model_diff_llama_minus_qwen": {
+      "H5_eval_cold_stage_diff": {
+        "est": -8.541,
+        "ci95": [
+          -9.372,
+          -7.701
+        ],
+        "cohens_dz": -1.826,
+        "p_boot": 0.0
+      },
+      "H6_warm_DiD_stage_diff": {
+        "est": -5.306,
+        "ci95": [
+          -6.399,
+          -4.199
+        ],
+        "cohens_dz": -0.851,
+        "p_boot": 0.0
+      },
+      "H7_order_3way_diff": {
+        "est": 6.629,
+        "ci95": [
+          3.501,
+          9.87
+        ],
+        "cohens_dz": 0.368,
+        "p_boot": 0.0002
+      }
+    }
+  }
+}

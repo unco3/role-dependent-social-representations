@@ -1,0 +1,49 @@
+{
+  "H1_logits": {
+    "est": 11.2129,
+    "ci95": [
+      9.2979,
+      13.0952
+    ],
+    "cohens_dz": 1.064,
+    "p_boot": 0.0
+  },
+  "H2_logits": {
+    "est": 16.2214,
+    "ci95": [
+      14.4834,
+      17.8841
+    ],
+    "cohens_dz": 1.718,
+    "p_boot": 0.0
+  },
+  "warm_logits": {
+    "est": 5.0085,
+    "ci95": [
+      3.9045,
+      6.1051
+    ],
+    "cohens_dz": 0.797,
+    "p_boot": 0.0
+  },
+  "H1_approval_pt": {
+    "est": 29.1667,
+    "ci95": [
+      20.4167,
+      37.7083
+    ],
+    "cohens_dz": 0.596,
+    "p_boot": 0.0
+  },
+  "H2_approval_pt": {
+    "est": 44.375,
+    "ci95": [
+      36.6667,
+      51.875
+    ],
+    "cohens_dz": 1.052,
+    "p_boot": 0.0
+  },
+  "author_comp_postM": 14.416,
+  "eval_comp_postM": 9.233
+}

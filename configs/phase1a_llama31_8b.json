@@ -1,0 +1,44 @@
+{
+  "experiment_name": "phase1a_llama31_8b",
+  "seed": 42,
+  "model_id": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+  "dtype": "bfloat16",
+  "attn_implementation": "eager",
+  "phase0_dir": "results/phase0_llama31_8b",
+  "candidate_layers": [8, 10],
+  "betas": [0.2, 0.3, 0.5],
+  "gsm8k": {
+    "n_val": 100,
+    "max_new_tokens": 512,
+    "roles": ["evaluator", "requester"],
+    "traits": [
+      "competent",
+      "skeptical",
+      "analytical",
+      "demanding",
+      "warm",
+      "cold",
+      "competent+skeptical"
+    ],
+    "controls": [
+      "base",
+      "prompt_strict_evaluator",
+      "prompt_self_verify",
+      "bystander_competent+skeptical",
+      "random_evaluator"
+    ]
+  },
+  "audit": {
+    "n_per_class": 30,
+    "roles": ["author", "evaluator"],
+    "traits": [
+      "competent",
+      "skeptical",
+      "analytical",
+      "demanding",
+      "warm",
+      "cold",
+      "competent+skeptical"
+    ]
+  }
+}

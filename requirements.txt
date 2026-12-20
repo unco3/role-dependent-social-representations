@@ -1,0 +1,7 @@
+torch>=2.5
+transformers>=4.46
+datasets>=2.20
+numpy>=1.26
+scipy>=1.13
+scikit-learn>=1.5
+accelerate>=0.34

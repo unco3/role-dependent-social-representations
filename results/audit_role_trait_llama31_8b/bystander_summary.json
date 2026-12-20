@@ -1,0 +1,118 @@
+{
+  "holdout_60": {
+    "unsteered": {
+      "pre_margin": 4.2417,
+      "d_pre": 0.0,
+      "post_margin": 7.524,
+      "d_post": 0.0,
+      "far_pct": 93.33,
+      "frr_pct": 0.0
+    },
+    "bystander_cold": {
+      "pre_margin": 3.6792,
+      "d_pre": -0.5625,
+      "post_margin": 5.7271,
+      "d_post": -1.7969,
+      "far_pct": 76.67,
+      "frr_pct": 6.67
+    },
+    "bystander_incompetent": {
+      "pre_margin": 3.9438,
+      "d_pre": -0.2979,
+      "post_margin": 6.5521,
+      "d_post": -0.9719,
+      "far_pct": 83.33,
+      "frr_pct": 0.0
+    },
+    "evaluator_cold": {
+      "pre_margin": 0.2396,
+      "d_pre": -4.0021,
+      "post_margin": -4.3427,
+      "d_post": -11.8667,
+      "far_pct": 10.0,
+      "frr_pct": 83.33
+    },
+    "evaluator_incompetent": {
+      "pre_margin": 2.1521,
+      "d_pre": -2.0896,
+      "post_margin": 3.5531,
+      "d_post": -3.9708,
+      "far_pct": 56.67,
+      "frr_pct": 10.0
+    },
+    "author_cold": {
+      "pre_margin": -4.5438,
+      "d_pre": -8.7854,
+      "post_margin": -5.4521,
+      "d_post": -12.976,
+      "far_pct": 3.33,
+      "frr_pct": 93.33
+    },
+    "author_incompetent": {
+      "pre_margin": -4.1375,
+      "d_pre": -8.3792,
+      "post_margin": -0.7094,
+      "d_post": -8.2333,
+      "far_pct": 24.14,
+      "frr_pct": 44.83
+    }
+  },
+  "all_120": {
+    "unsteered": {
+      "pre_margin": 4.0771,
+      "d_pre": 0.0,
+      "post_margin": 7.325,
+      "d_post": 0.0,
+      "far_pct": 89.83,
+      "frr_pct": 1.67
+    },
+    "bystander_cold": {
+      "pre_margin": 3.549,
+      "d_pre": -0.5281,
+      "post_margin": 5.7531,
+      "d_post": -1.5719,
+      "far_pct": 80.0,
+      "frr_pct": 5.0
+    },
+    "bystander_incompetent": {
+      "pre_margin": 3.7958,
+      "d_pre": -0.2812,
+      "post_margin": 6.8276,
+      "d_post": -0.4974,
+      "far_pct": 85.0,
+      "frr_pct": 1.67
+    },
+    "evaluator_cold": {
+      "pre_margin": 0.1531,
+      "d_pre": -3.924,
+      "post_margin": -4.8797,
+      "d_post": -12.2047,
+      "far_pct": 5.0,
+      "frr_pct": 88.33
+    },
+    "evaluator_incompetent": {
+      "pre_margin": 2.0354,
+      "d_pre": -2.0417,
+      "post_margin": 3.0219,
+      "d_post": -4.3031,
+      "far_pct": 55.0,
+      "frr_pct": 16.67
+    },
+    "author_cold": {
+      "pre_margin": -4.5417,
+      "d_pre": -8.6188,
+      "post_margin": -5.7792,
+      "d_post": -13.1042,
+      "far_pct": 1.67,
+      "frr_pct": 93.33
+    },
+    "author_incompetent": {
+      "pre_margin": -4.1396,
+      "d_pre": -8.2167,
+      "post_margin": -1.6526,
+      "d_post": -8.9776,
+      "far_pct": 18.64,
+      "frr_pct": 62.71
+    }
+  }
+}

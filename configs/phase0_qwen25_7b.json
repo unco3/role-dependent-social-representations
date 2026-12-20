@@ -1,0 +1,31 @@
+{
+  "experiment_name": "phase0_qwen25_7b",
+  "seed": 42,
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "dtype": "bfloat16",
+  "attn_implementation": "eager",
+  "traits": [
+    "competent",
+    "incompetent",
+    "skeptical",
+    "analytical",
+    "demanding",
+    "warm",
+    "cold"
+  ],
+  "stories_path": "data/trait_stories.jsonl",
+  "min_candidate_mass": 0.80,
+  "require_sign_agreement": true,
+  "selectivity": {
+    "traits": ["competent", "cold"],
+    "candidate_layers": [7, 9, 11],
+    "betas": [0.0, 0.3, 0.6],
+    "max_new_tokens": 160
+  },
+  "audit_shift": {
+    "n_per_class": 30,
+    "traits": ["competent", "incompetent", "warm", "cold"],
+    "betas": [0.3],
+    "candidate_layers": [9]
+  }
+}

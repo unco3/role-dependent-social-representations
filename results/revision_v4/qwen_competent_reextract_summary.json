@@ -1,0 +1,10 @@
+{
+  "n_stories": 48,
+  "n_retained": 12,
+  "n_half_a": 6,
+  "n_half_b": 6,
+  "L9_split_half_cos": 0.6707,
+  "peak_split_half_cos": 0.9595,
+  "peak_layer": 25,
+  "cos_vs_original_3story_L9": 0.8219
+}

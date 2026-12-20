@@ -1,0 +1,157 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layer": 9,
+  "traits": [
+    "competent",
+    "incompetent",
+    "warm",
+    "cold",
+    "skeptical",
+    "analytical",
+    "demanding"
+  ],
+  "mean_direction_norm": 0.5571,
+  "projection_onto_mean_unit": {
+    "competent": 0.4254,
+    "incompetent": 0.473,
+    "warm": 0.572,
+    "cold": 0.5518,
+    "skeptical": 0.649,
+    "analytical": 0.5728,
+    "demanding": 0.6556
+  },
+  "raw_cosine_matrix": {
+    "competent": {
+      "competent": 1.0,
+      "incompetent": -0.0363,
+      "warm": 0.3633,
+      "cold": 0.0011,
+      "skeptical": 0.108,
+      "analytical": 0.2147,
+      "demanding": 0.008
+    },
+    "incompetent": {
+      "competent": -0.0363,
+      "incompetent": 1.0,
+      "warm": -0.0019,
+      "cold": 0.4309,
+      "skeptical": 0.1528,
+      "analytical": 0.0242,
+      "demanding": 0.2746
+    },
+    "warm": {
+      "competent": 0.3633,
+      "incompetent": -0.0019,
+      "warm": 1.0,
+      "cold": 0.0592,
+      "skeptical": 0.3174,
+      "analytical": 0.3259,
+      "demanding": 0.1667
+    },
+    "cold": {
+      "competent": 0.0011,
+      "incompetent": 0.4309,
+      "warm": 0.0592,
+      "cold": 1.0,
+      "skeptical": 0.1811,
+      "analytical": 0.0858,
+      "demanding": 0.3935
+    },
+    "skeptical": {
+      "competent": 0.108,
+      "incompetent": 0.1528,
+      "warm": 0.3174,
+      "cold": 0.1811,
+      "skeptical": 1.0,
+      "analytical": 0.3204,
+      "demanding": 0.4511
+    },
+    "analytical": {
+      "competent": 0.2147,
+      "incompetent": 0.0242,
+      "warm": 0.3259,
+      "cold": 0.0858,
+      "skeptical": 0.3204,
+      "analytical": 1.0,
+      "demanding": 0.2627
+    },
+    "demanding": {
+      "competent": 0.008,
+      "incompetent": 0.2746,
+      "warm": 0.1667,
+      "cold": 0.3935,
+      "skeptical": 0.4511,
+      "analytical": 0.2627,
+      "demanding": 1.0
+    }
+  },
+  "centered_renorm_cosine_matrix": {
+    "competent": {
+      "competent": 1.0,
+      "incompetent": -0.2798,
+      "warm": 0.1572,
+      "cold": -0.3053,
+      "skeptical": -0.257,
+      "analytical": -0.0414,
+      "demanding": -0.4076
+    },
+    "incompetent": {
+      "competent": -0.2798,
+      "incompetent": 1.0,
+      "warm": -0.377,
+      "cold": 0.2308,
+      "skeptical": -0.2386,
+      "analytical": -0.3417,
+      "demanding": -0.0649
+    },
+    "warm": {
+      "competent": 0.1572,
+      "incompetent": -0.377,
+      "warm": 1.0,
+      "cold": -0.3748,
+      "skeptical": -0.0834,
+      "analytical": -0.0023,
+      "demanding": -0.3311
+    },
+    "cold": {
+      "competent": -0.3053,
+      "incompetent": 0.2308,
+      "warm": -0.3748,
+      "cold": 1.0,
+      "skeptical": -0.2777,
+      "analytical": -0.3369,
+      "demanding": 0.0492
+    },
+    "skeptical": {
+      "competent": -0.257,
+      "incompetent": -0.2386,
+      "warm": -0.0834,
+      "cold": -0.2777,
+      "skeptical": 1.0,
+      "analytical": -0.0794,
+      "demanding": 0.0593
+    },
+    "analytical": {
+      "competent": -0.0414,
+      "incompetent": -0.3417,
+      "warm": -0.0023,
+      "cold": -0.3369,
+      "skeptical": -0.0794,
+      "analytical": 1.0,
+      "demanding": -0.1783
+    },
+    "demanding": {
+      "competent": -0.4076,
+      "incompetent": -0.0649,
+      "warm": -0.3311,
+      "cold": 0.0492,
+      "skeptical": 0.0593,
+      "analytical": -0.1783,
+      "demanding": 1.0
+    }
+  },
+  "contrast_axis_cosine": {
+    "vC_vs_vW_raw": 0.4025,
+    "vC_vs_vW_centered_renorm": 0.4035
+  }
+}
