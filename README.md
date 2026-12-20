@@ -22,10 +22,10 @@ Full manuscript (v4.4): [`paper/PAPER.md`](paper/PAPER.md)
 | **H1 (Logits, 2 vs 2 ctrl)** | **`+4.567`** $[+3.88, +5.26]$ ($p<10^{-4}$) | **`+2.155`** $[+0.44, +3.89]$ ($p=0.014$) | **`+2.059`** $[+0.38, +3.70]$ ($p=0.017$) | **Replicated under equal mentions** |
 | **H1 ($P_{\text{approve}}$, 2 vs 2 ctrl)** | **`+22.36 pt`** $[+15.63, +29.24]$ | $+6.81\text{ pt}$ $[-0.97, +14.93]$ ($p=0.087$) | **`+7.85 pt`** $[+0.76, +15.00]$ ($p=0.029$) | **Llama sig.; Qwen 48-story sig. (16-story marginal)** |
 | **H2 (Competence Role DiD)** | **`+7.579`** $[+7.07, +8.12]$ | **`+14.412`** $[+12.78, +15.97]$ | **`+16.221`** $[+14.48, +17.88]$ | **Replicated** ($p_{\text{boot}} < 10^{-4}$) |
-| **H3a (`cold` $\|\Delta A\|-\|\Delta B\|$)** | `+11.532` $[+10.70, +12.33]$ | `+3.112` $[+1.42, +4.84]$ | — | **Replicated** (smaller mag.) |
-| **H3b (`cold` $\|\Delta E\|-\|\Delta B\|$)** | `+10.633` $[+9.82, +11.40]$ | `-1.215` $[-2.04, +0.27]$ *(signed `+1.684`)* | — | **Prereg criterion not met**; post-hoc signed contrast positive |
-| **H4a (`incomp` $\|\Delta A\|-\|\Delta E\|$)** | `+4.675` $[+3.79, +5.58]$ | `+8.142` $[+6.66, +9.67]$ | — | **Replicated** ($p_{\text{boot}} < 10^{-4}$) |
-| **H4b (`incomp` $\|\Delta E\|-\|\Delta B\|$)** | `+3.806` $[+3.03, +4.60]$ | `+0.623` $[-1.09, +2.30]$ *(signed `+3.574`)* | — | **Directionally consistent, statistically inconclusive** ($p=0.467$) |
+| **H3a (`cold` $\lvert\Delta A\rvert-\lvert\Delta B\rvert$)** | `+11.532` $[+10.70, +12.33]$ | `+3.112` $[+1.42, +4.84]$ | — | **Replicated** (smaller mag.) |
+| **H3b (`cold` $\lvert\Delta E\rvert-\lvert\Delta B\rvert$)** | `+10.633` $[+9.82, +11.40]$ | `-1.215` $[-2.04, +0.27]$ *(signed `+1.684`)* | — | **Prereg criterion not met**; post-hoc signed contrast positive |
+| **H4a (`incomp` $\lvert\Delta A\rvert-\lvert\Delta E\rvert$)** | `+4.675` $[+3.79, +5.58]$ | `+8.142` $[+6.66, +9.67]$ | — | **Replicated** ($p_{\text{boot}} < 10^{-4}$) |
+| **H4b (`incomp` $\lvert\Delta E\rvert-\lvert\Delta B\rvert$)** | `+3.806` $[+3.03, +4.60]$ | `+0.623` $[-1.09, +2.30]$ *(signed `+3.574`)* | — | **Directionally consistent, statistically inconclusive** ($p=0.467$) |
 | **H5 (`evaluator_cold` review shift)** | `-7.819` | `+0.721` | — | **Model-specific** (diff `-8.541`, $p < 10^{-4}$) |
 | **H6 (Warmth Role DiD stage shift)** | `-3.269` | `+2.037` | — | **Model-specific** (diff `-5.306`, $p < 10^{-4}$) |
 | **H7 (Mention-order modulation)** | `+5.927` | `-0.702` | — | **Model-specific** (diff `+6.629`, $p = 0.0002$) |

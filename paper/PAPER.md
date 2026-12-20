@@ -122,10 +122,10 @@ Let $D_t^{\text{stage}} = (M_{A, t^+}^{\text{stage}} - M_{A, t^-}^{\text{stage}}
 | **H1 ($P_{\text{approve}}$)** | **`+43.8 pt`** $[+38.1, +49.6]$, $d_z=+1.38$ | **`+26.9 pt`** $[+17.9, +35.4]$, $d_z=+0.54$ | **`+29.2 pt`** $[+20.4, +37.7]$, $d_z=+0.60$ | **Replicated** ($p_{\text{boot}}<10^{-4}$) |
 | **H2 ($D_{\text{comp}}^{\text{post}}$)** | **`+7.579`** $[+7.07, +8.12]$, $d_z=+2.58$ | **`+14.412`** $[+12.78, +15.97]$, $d_z=+1.61$ | **`+16.221`** $[+14.48, +17.88]$, $d_z=+1.72$ | **Replicated** ($p_{\text{boot}}<10^{-4}$) |
 | *(Ref)* $D_{\text{warm}}^{\text{post}}$ | $+0.581$ $[+0.16, +1.01]$, $d_z=+0.24$ | $+5.008$ $[+3.90, +6.11]$, $d_z=+0.80$ | $+5.008$ *(same)* | Substantially smaller than $D_{\text{comp}}$ |
-| **H3a (`cold` $|\Delta A|-|\Delta B|$)** | $+11.532$ $[+10.70, +12.33]$ | $+3.112$ $[+1.42, +4.84]$ *(signed $+6.011$)* | — | **Replicated** (smaller mag., $p_{\text{boot}}<10^{-4}$) |
-| **H3b (`cold` $|\Delta E|-|\Delta B|$)** | $+10.633$ $[+9.82, +11.40]$ | $-1.215$ $[-2.04, +0.27]$ *(signed $+1.684$)* | — | **Prereg criterion not met**; post-hoc signed contrast positive |
-| **H4a (`incomp` $|\Delta A|-|\Delta E|$)** | $+4.675$ $[+3.79, +5.58]$ | $+8.142$ $[+6.66, +9.67]$ | — | **Replicated** ($p_{\text{boot}}<10^{-4}$) |
-| **H4b (`incomp` $|\Delta E|-|\Delta B|$)** | $+3.806$ $[+3.03, +4.60]$ | $+0.623$ $[-1.09, +2.30]$ *(signed $+3.574$)* | — | **Prereg criterion inconclusive** ($p=0.467$); signed contrast positive |
+| **H3a (`cold` $\lvert\Delta A\rvert-\lvert\Delta B\rvert$)** | $+11.532$ $[+10.70, +12.33]$ | $+3.112$ $[+1.42, +4.84]$ *(signed $+6.011$)* | — | **Replicated** (smaller mag., $p_{\text{boot}}<10^{-4}$) |
+| **H3b (`cold` $\lvert\Delta E\rvert-\lvert\Delta B\rvert$)** | $+10.633$ $[+9.82, +11.40]$ | $-1.215$ $[-2.04, +0.27]$ *(signed $+1.684$)* | — | **Prereg criterion not met**; post-hoc signed contrast positive |
+| **H4a (`incomp` $\lvert\Delta A\rvert-\lvert\Delta E\rvert$)** | $+4.675$ $[+3.79, +5.58]$ | $+8.142$ $[+6.66, +9.67]$ | — | **Replicated** ($p_{\text{boot}}<10^{-4}$) |
+| **H4b (`incomp` $\lvert\Delta E\rvert-\lvert\Delta B\rvert$)** | $+3.806$ $[+3.03, +4.60]$ | $+0.623$ $[-1.09, +2.30]$ *(signed $+3.574$)* | — | **Prereg criterion inconclusive** ($p=0.467$); signed contrast positive |
 | **H5 (Eval `cold` shift)** | $-7.819$ $[-8.30, -7.34]$, $d_z=-2.86$ | $+0.721$ $[-0.01, +1.45]$, $d_z=+0.17$ | — | **Model-specific** (diff $-8.541, p<10^{-4}$) |
 | **H6 ($D_{\text{warm}}$ shift)** | $-3.269$ $[-3.66, -2.87]$, $d_z=-1.47$ | $+2.037$ $[+0.92, +3.14]$, $d_z=+0.33$ | — | **Model-specific** (diff $-5.306, p<10^{-4}$) |
 | **H7 (Order AS$-$AF)** | $+5.927$ $[+4.82, +7.04]$ | $-0.702$ $[-3.81, +2.30]$ | — | **Model-specific** (diff $+6.629, p=0.0002$) |
@@ -177,7 +177,7 @@ In both models, Author shifts strongly exceed Evaluator (`H4a`) and Bystander (`
 
 **Table 7: Equal-Mention-Count Control (`Author = 2` vs. `Evaluator = 2`, Full 4-Way `all_120`, 10,000-Resample Bootstrap; Patch-Weighted 83-Issue CIs Match 120-Patch Point Estimates).**
 
-| Model (2 vs 2 Control) | Pre-H1 Logits [95% CI] | Post-CompDiD | Post-WarmDiD | **Post-H1 Logits [120-Patch] / [83-Issue]** | **Exploratory $H_{\text{abs}}$ ($|D_C|-|D_W|$) [83-Issue]** | **Post-H1 $P_{\text{approve}}$ [120-Patch]** |
+| Model (2 vs 2 Control) | Pre-H1 Logits [95% CI] | Post-CompDiD | Post-WarmDiD | **Post-H1 Logits [120-Patch] / [83-Issue]** | **Exploratory $H_{\text{abs}}$ ($\lvert D_C\rvert-\lvert D_W\rvert$) [83-Issue]** | **Post-H1 $P_{\text{approve}}$ [120-Patch]** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`Llama-3.1-8B` (L10)** | $+3.748$ $[+3.58, +3.91]$ | $+1.704$ | $-2.864$ | **`+4.567`** $[+3.88, +5.26]$ / $[+3.81, +5.33]$ ($p<10^{-4}$) | **`-1.160`** $[-2.04, -0.25]$ ($P_{\text{abs}}=-11.39\text{ pt}$) | **`+22.36 pt`** $[+15.63, +29.24]$ ($p<10^{-4}$) |
 | **`Qwen2.5-7B` (L9, 16-story)** | $+1.519$ $[+1.31, +1.74]$ | $+6.094$ | $+3.938$ | **`+2.155`** $[+0.44, +3.89]$ / $[+0.32, +4.02]$ ($p=0.014$) | **`+2.155`** $[+0.32, +4.02]$ ($P_{\text{abs}}=+6.81\text{ pt}$) | $+6.81\text{ pt}$ $[-0.97, +14.93]$ ($p=0.087$) |
