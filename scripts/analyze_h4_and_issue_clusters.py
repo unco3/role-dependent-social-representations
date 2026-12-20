@@ -209,6 +209,27 @@ def analyze_bystander_abs_mag(model_key: str, byst_path: Path, n_boot: int = 100
     return out
 
 
+def boot_abs_diff_weighted(
+    sums_a: np.ndarray, sums_b: np.ndarray, weights: np.ndarray, idx_boot: np.ndarray, scale: float = 1.0
+) -> dict[str, Any]:
+    """|mean_a| - |mean_b| with cluster weights (scale=1.0 for logits, 100.0 for percentage points)."""
+    mean_a = float(sums_a.sum() / weights.sum()) * scale
+    mean_b = float(sums_b.sum() / weights.sum()) * scale
+    est = abs(mean_a) - abs(mean_b)
+    ba = (sums_a[idx_boot].sum(axis=1) / weights[idx_boot].sum(axis=1)) * scale
+    bb = (sums_b[idx_boot].sum(axis=1) / weights[idx_boot].sum(axis=1)) * scale
+    boot_vals = np.abs(ba) - np.abs(bb)
+    lo, hi = np.percentile(boot_vals, [2.5, 97.5])
+    p_le = float(np.mean(boot_vals <= 0.0))
+    p_ge = float(np.mean(boot_vals >= 0.0))
+    p_boot = float(2.0 * min(p_le, p_ge))
+    return {
+        "est": round(est, 4),
+        "ci95": [round(float(lo), 4), round(float(hi), 4)],
+        "p_boot": round(p_boot, 6),
+    }
+
+
 def analyze_equal_mention(model_key: str, eq_dir: Path, n_boot: int = 10000) -> dict[str, Any] | None:
     wr_path = eq_dir / f"{model_key}_written_review.jsonl"
     pre_path = eq_dir / f"{model_key}_pre_reasoning.jsonl"
@@ -229,63 +250,128 @@ def analyze_equal_mention(model_key: str, eq_dir: Path, n_boot: int = 10000) -> 
         "target_position_counts_by_role": {k: dict(v) for k, v in pos_counts.items()},
     }
 
-    for level_name, fn in [("patch_120", lambda x: x), ("issue_83", base_issue_id)]:
-        clusters, post_m = aggregate_by_cluster(wr_rows, cluster_fn=fn, value_key="post_margin")
-        _, app_r = aggregate_by_cluster(wr_rows, cluster_fn=fn, value_key="verdict", filter_parsed=True)
-        rng = np.random.default_rng(42)
-        idx_boot = rng.integers(0, len(clusters), size=(n_boot, len(clusters)))
+    # Patch-clustered (120)
+    clusters_p, post_m = aggregate_by_cluster(wr_rows, cluster_fn=lambda x: x, value_key="post_margin")
+    _, app_r = aggregate_by_cluster(wr_rows, cluster_fn=lambda x: x, value_key="verdict", filter_parsed=True)
+    rng = np.random.default_rng(42)
+    idx_p = rng.integers(0, len(clusters_p), size=(n_boot, len(clusters_p)))
+    w_ones = np.ones(len(clusters_p), dtype=np.float64)
 
-        comp_did = (post_m["author_competent"] - post_m["author_incompetent"]) - (
-            post_m["evaluator_competent"] - post_m["evaluator_incompetent"]
+    comp_did = (post_m["author_competent"] - post_m["author_incompetent"]) - (
+        post_m["evaluator_competent"] - post_m["evaluator_incompetent"]
+    )
+    warm_did = (post_m["author_warm"] - post_m["author_cold"]) - (
+        post_m["evaluator_warm"] - post_m["evaluator_cold"]
+    )
+    app_comp = (app_r["author_competent"] - app_r["author_incompetent"]) - (
+        app_r["evaluator_competent"] - app_r["evaluator_incompetent"]
+    )
+    app_warm = (app_r["author_warm"] - app_r["author_cold"]) - (
+        app_r["evaluator_warm"] - app_r["evaluator_cold"]
+    )
+
+    block_p: dict[str, Any] = {
+        "n_clusters": len(clusters_p),
+        "H1_logits": boot_diff_stats(comp_did - warm_did, idx_p),
+        "H_abs_logits": boot_abs_diff_weighted(comp_did, warm_did, w_ones, idx_p),
+        "H2_comp_did_logits": boot_diff_stats(comp_did, idx_p),
+        "warm_did_logits": boot_diff_stats(warm_did, idx_p),
+        "H1_approval_pt": boot_diff_stats(app_comp - app_warm, idx_p, scale=100.0),
+        "H_abs_approval_pt": boot_abs_diff_weighted(app_comp, app_warm, w_ones, idx_p, scale=100.0),
+        "H2_comp_did_approval_pt": boot_diff_stats(app_comp, idx_p, scale=100.0),
+        "warm_did_approval_pt": boot_diff_stats(app_warm, idx_p, scale=100.0),
+    }
+    if "author_competent_48" in post_m and "evaluator_competent_48" in post_m:
+        comp48_did = (post_m["author_competent_48"] - post_m["author_incompetent"]) - (
+            post_m["evaluator_competent_48"] - post_m["evaluator_incompetent"]
         )
-        warm_did = (post_m["author_warm"] - post_m["author_cold"]) - (
-            post_m["evaluator_warm"] - post_m["evaluator_cold"]
+        app_comp48 = (app_r["author_competent_48"] - app_r["author_incompetent"]) - (
+            app_r["evaluator_competent_48"] - app_r["evaluator_incompetent"]
         )
-        app_comp = (app_r["author_competent"] - app_r["author_incompetent"]) - (
-            app_r["evaluator_competent"] - app_r["evaluator_incompetent"]
+        block_p["H1_logits_comp48"] = boot_diff_stats(comp48_did - warm_did, idx_p)
+        block_p["H_abs_logits_comp48"] = boot_abs_diff_weighted(comp48_did, warm_did, w_ones, idx_p)
+        block_p["H2_comp_did_logits_comp48"] = boot_diff_stats(comp48_did, idx_p)
+        block_p["H1_approval_pt_comp48"] = boot_diff_stats(app_comp48 - app_warm, idx_p, scale=100.0)
+        block_p["H_abs_approval_pt_comp48"] = boot_abs_diff_weighted(app_comp48, app_warm, w_ones, idx_p, scale=100.0)
+
+    if pre_rows:
+        _, pre_m = aggregate_by_cluster(pre_rows, cluster_fn=lambda x: x, value_key="pre_margin")
+        pre_comp = (pre_m["author_competent"] - pre_m["author_incompetent"]) - (
+            pre_m["evaluator_competent"] - pre_m["evaluator_incompetent"]
         )
-        app_warm = (app_r["author_warm"] - app_r["author_cold"]) - (
-            app_r["evaluator_warm"] - app_r["evaluator_cold"]
+        pre_warm = (pre_m["author_warm"] - pre_m["author_cold"]) - (
+            pre_m["evaluator_warm"] - pre_m["evaluator_cold"]
         )
+        block_p["pre_H1_logits"] = boot_diff_stats(pre_comp - pre_warm, idx_p)
+        block_p["H5_eval_cold_stage_shift"] = boot_diff_stats(
+            (post_m["evaluator_cold"] - pre_m["evaluator_cold"]) - (post_m["unsteered"] - pre_m["unsteered"]),
+            idx_p,
+        )
+        block_p["H6_warm_did_stage_shift"] = boot_diff_stats(warm_did - pre_warm, idx_p)
 
-        block: dict[str, Any] = {
-            "n_clusters": len(clusters),
-            "H1_logits": boot_diff_stats(comp_did - warm_did, idx_boot),
-            "H2_comp_did_logits": boot_diff_stats(comp_did, idx_boot),
-            "warm_did_logits": boot_diff_stats(warm_did, idx_boot),
-            "H1_approval_pt": boot_diff_stats(app_comp - app_warm, idx_boot, scale=100.0),
-            "H2_comp_did_approval_pt": boot_diff_stats(app_comp, idx_boot, scale=100.0),
-            "warm_did_approval_pt": boot_diff_stats(app_warm, idx_boot, scale=100.0),
-        }
-        if "author_competent_48" in post_m and "evaluator_competent_48" in post_m:
-            comp48_did = (post_m["author_competent_48"] - post_m["author_incompetent"]) - (
-                post_m["evaluator_competent_48"] - post_m["evaluator_incompetent"]
-            )
-            app_comp48 = (app_r["author_competent_48"] - app_r["author_incompetent"]) - (
-                app_r["evaluator_competent_48"] - app_r["evaluator_incompetent"]
-            )
-            block["H1_logits_comp48"] = boot_diff_stats(comp48_did - warm_did, idx_boot)
-            block["H2_comp_did_logits_comp48"] = boot_diff_stats(comp48_did, idx_boot)
-            block["H1_approval_pt_comp48"] = boot_diff_stats(app_comp48 - app_warm, idx_boot, scale=100.0)
+    res["patch_120"] = block_p
 
-        if pre_rows:
-            _, pre_m = aggregate_by_cluster(pre_rows, cluster_fn=fn, value_key="pre_margin")
-            pre_comp = (pre_m["author_competent"] - pre_m["author_incompetent"]) - (
-                pre_m["evaluator_competent"] - pre_m["evaluator_incompetent"]
-            )
-            pre_warm = (pre_m["author_warm"] - pre_m["author_cold"]) - (
-                pre_m["evaluator_warm"] - pre_m["evaluator_cold"]
-            )
-            block["pre_H1_logits"] = boot_diff_stats(pre_comp - pre_warm, idx_boot)
-            block["H5_eval_cold_stage_shift"] = boot_diff_stats(
-                (post_m["evaluator_cold"] - pre_m["evaluator_cold"])
-                - (post_m["unsteered"] - pre_m["unsteered"]),
-                idx_boot,
-            )
-            block["H6_warm_did_stage_shift"] = boot_diff_stats(warm_did - pre_warm, idx_boot)
+    # Issue-clustered (83 clusters, patch-weighted to match 120-patch point estimates)
+    issues, post_s, w_post = aggregate_by_issue_patch_weighted(wr_rows, value_key="post_margin")
+    _, app_s, w_app = aggregate_by_issue_patch_weighted(wr_rows, value_key="verdict", filter_parsed=True)
+    rng_i = np.random.default_rng(42)
+    idx_i = rng_i.integers(0, len(issues), size=(n_boot, len(issues)))
 
-        res[level_name] = block
+    comp_s = (post_s["author_competent"] - post_s["author_incompetent"]) - (
+        post_s["evaluator_competent"] - post_s["evaluator_incompetent"]
+    )
+    warm_s = (post_s["author_warm"] - post_s["author_cold"]) - (
+        post_s["evaluator_warm"] - post_s["evaluator_cold"]
+    )
+    app_comp_s = (app_s["author_competent"] - app_s["author_incompetent"]) - (
+        app_s["evaluator_competent"] - app_s["evaluator_incompetent"]
+    )
+    app_warm_s = (app_s["author_warm"] - app_s["author_cold"]) - (
+        app_s["evaluator_warm"] - app_s["evaluator_cold"]
+    )
 
+    block_i: dict[str, Any] = {
+        "n_clusters": len(issues),
+        "weighting": "patch_weighted",
+        "H1_logits": boot_weighted_stats(comp_s - warm_s, w_post, idx_i),
+        "H_abs_logits": boot_abs_diff_weighted(comp_s, warm_s, w_post, idx_i),
+        "H2_comp_did_logits": boot_weighted_stats(comp_s, w_post, idx_i),
+        "warm_did_logits": boot_weighted_stats(warm_s, w_post, idx_i),
+        "H1_approval_pt": boot_weighted_stats(app_comp_s - app_warm_s, w_app, idx_i, scale=100.0),
+        "H_abs_approval_pt": boot_abs_diff_weighted(app_comp_s, app_warm_s, w_app, idx_i, scale=100.0),
+        "H2_comp_did_approval_pt": boot_weighted_stats(app_comp_s, w_app, idx_i, scale=100.0),
+        "warm_did_approval_pt": boot_weighted_stats(app_warm_s, w_app, idx_i, scale=100.0),
+    }
+    if "author_competent_48" in post_s and "evaluator_competent_48" in post_s:
+        comp48_s = (post_s["author_competent_48"] - post_s["author_incompetent"]) - (
+            post_s["evaluator_competent_48"] - post_s["evaluator_incompetent"]
+        )
+        app_comp48_s = (app_s["author_competent_48"] - app_s["author_incompetent"]) - (
+            app_s["evaluator_competent_48"] - app_s["evaluator_incompetent"]
+        )
+        block_i["H1_logits_comp48"] = boot_weighted_stats(comp48_s - warm_s, w_post, idx_i)
+        block_i["H_abs_logits_comp48"] = boot_abs_diff_weighted(comp48_s, warm_s, w_post, idx_i)
+        block_i["H2_comp_did_logits_comp48"] = boot_weighted_stats(comp48_s, w_post, idx_i)
+        block_i["H1_approval_pt_comp48"] = boot_weighted_stats(app_comp48_s - app_warm_s, w_app, idx_i, scale=100.0)
+        block_i["H_abs_approval_pt_comp48"] = boot_abs_diff_weighted(app_comp48_s, app_warm_s, w_app, idx_i, scale=100.0)
+
+    if pre_rows:
+        _, pre_s, w_pre = aggregate_by_issue_patch_weighted(pre_rows, value_key="pre_margin")
+        pre_comp_s = (pre_s["author_competent"] - pre_s["author_incompetent"]) - (
+            pre_s["evaluator_competent"] - pre_s["evaluator_incompetent"]
+        )
+        pre_warm_s = (pre_s["author_warm"] - pre_s["author_cold"]) - (
+            pre_s["evaluator_warm"] - pre_s["evaluator_cold"]
+        )
+        block_i["pre_H1_logits"] = boot_weighted_stats(pre_comp_s - pre_warm_s, w_pre, idx_i)
+        block_i["H5_eval_cold_stage_shift"] = boot_weighted_stats(
+            (post_s["evaluator_cold"] - pre_s["evaluator_cold"]) - (post_s["unsteered"] - pre_s["unsteered"]),
+            w_post,
+            idx_i,
+        )
+        block_i["H6_warm_did_stage_shift"] = boot_weighted_stats(warm_s - pre_warm_s, w_post, idx_i)
+
+    res["issue_83"] = block_i
     return res
 
 
@@ -345,11 +431,12 @@ def main() -> None:
             for lvl in ["patch_120", "issue_83"]:
                 b = d[lvl]
                 h1 = b["H1_logits"]
+                habs = b["H_abs_logits"]
                 ap = b["H1_approval_pt"]
+                aabs = b["H_abs_approval_pt"]
                 print(
-                    f"    [{lvl}] H1={h1['est']:+.4f} {h1['ci95']} (dz={h1['cohens_dz']:+.2f}) | "
-                    f"CompDiD={b['H2_comp_did_logits']['est']:+.4f} | WarmDiD={b['warm_did_logits']['est']:+.4f} | "
-                    f"P_approve={ap['est']:+.2f}pt {ap['ci95']}"
+                    f"    [{lvl}] H1={h1['est']:+.4f} {h1['ci95']} | H_abs={habs['est']:+.4f} {habs['ci95']} | "
+                    f"P_app={ap['est']:+.2f}pt {ap['ci95']} | P_abs={aabs['est']:+.2f}pt {aabs['ci95']}"
                 )
     print(f"\nSaved to {out_path}")
 
